@@ -41,39 +41,77 @@
 
 ## Section 4.2.4 - Method definitions
 1 - By replacing FILL_IN with the appropriate comparison test shown in Listing 4.10, define a method for testing palindromes. Hint: Use the comparison shown in Listing 4.9.  
->  
+>  `if s == s.reverse`
 
 2 - By running your palindrome tester on “racecar” and “onomatopoeia”, confirm that the first is a palindrome and the second isn’t.
->  
+>  ![](https://image.ibb.co/eRWSPF/Captura_de_tela_de_2017_09_03_11_49_24.png)
 
 3 - By calling the nil? method on palindrome_tester("racecar"), confirm that its return value is nil (i.e., calling nil? on the result of the method should return true). This is because the code in Listing 4.10 prints its responses instead of returning them.
->  
+> `palindrome_tester("racecar").nil?`  
+`it's a palindrome!`  
+`true`  
 
 ## Section 4.3.1 - Arrays and ranges
 1 - Assign a to be to the result of splitting the string “A man, a plan, a canal, Panama” on comma-space.
-Assign s to the string resulting from joining a on nothing.
->
-  
-2 - Split s on whitespace and rejoin on nothing.
->
+`a = "A man, a plan, a canal, Panama".split(", ")`
+`=> ["A man", "a plan", "a canal", "Panama"]`
+
+2 - Assign s to the string resulting from joining a on nothing.  
+>`>> s = a.join`
+`=> "Amana plana canalPanama"`
+
+2 - Split s on whitespace and rejoin on nothing. Use the palindrome test from Listing 4.10 to confirm that the resulting string s is not a palindrome by the current definition. Using the downcase method, show that s.downcase is a palindrome.
+>`s.split(' ')`  
+`=> ["A", "mana", "plana", "canalPanama"]`  
+s.join  
+=> "AmanaplanacanalPanama"  
   
 3 - Use the palindrome test from Listing 4.10 to confirm that the resulting string s is not a palindrome by the current definition. Using the downcase method, show that s.downcase is a palindrome.
->  
+>`>> palindrome_tester(s)`  
+`It's not a palindrome!`  
+`=> nil`  
+`>> palindrome_tester(s.downcase)`  
+`It's a palindrome!`  
+`=> nil`  
+`>> `  
 
 4 - What is the result of selecting element 7 from the range of letters a through z? What about the same range reversed? Hint: In both cases you will have to convert the range to an array. 
->  
+>  `a = ('a'..'z').to_a`  
+`a[7]`  
+`=> "h"`  
+`a.reverse[7]`  
+`=> "s"`
 
 ## Section 4.3.2 - Blocks
 1 - Using the range 0..16, print out the first 17 powers of 2.  
->  
+>  `(0..17).map {|i| 2**i}`
 
 2 - Define a method called yeller that takes in an array of characters and returns a string with an ALLCAPS version of the input. Verify that yeller([’o’, ’l’, ’d’]) returns "OLD". Hint: Combine map, upcase, and join.  
->  
+> `def yeller(a)`  
+`a = a.map(&:upcase).join`  
+`return a`
+`end`  
+`=> :yeller`  
+`yeller(['o','l','d'])`  
+`=> "OLD"`  
+
 
 3 - Define a method called random_subdomain that returns a randomly generated string of eight letters.  
->  
+>`def random_subdomain`  
+`rnd_str = (('a'..'z').to_a.shuffle)[0..7].join`  
+return `rnd_str`  
+`end`  
+`:random_subdomain`  
+`random_subdomain`  
+`"bhduneis"`  
 
 4 - By replacing the question marks in Listing 4.12 with the appropriate methods, combine split, shuffle, and join to write a function that shuffles the letters in a given string.  
+>`def string_shuffle(s)`  
+`s.split('').shuffle.join`  
+`end`
+`:string_shuffle`  
+`string_shuffle("foobar")`  
+`"obarfo"`  
 
 ## Section 4.3.3 - Hashes and symbols
 1 - Define a hash with the keys ’one’, ’two’, and ’three’, and the values ’uno’, ’dos’, and ’tres’. Iterate over the hash, and for each key/value pair print out "’#{key}’ in Spanish is ’#{value}’".
