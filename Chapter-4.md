@@ -12,7 +12,7 @@
   
 4 - What is the result if you replace double quotes with single quotes in the previous exercise?  
 >The interpolation not happens and all text is displayed
- 
+
 ## Section 4.2.3 - Objects and message passing
 1 - What is the length of the string “racecar”?  
 >7
@@ -87,3 +87,45 @@ Assign s to the string resulting from joining a on nothing.
 
 4 - Find an online version of the Ruby API and read about the Hash method merge. What is the value of the following expression? 
 >   ``{ "a" => 100, "b" => 200 }.merge({ "b" => 300 })``
+
+## Section 4.4.1 - Constructors
+1 - What is the literal constructor for the range of integers from 1 to 10?
+>
+
+2 - What is the constructor using the Range class and the new method? Hint: new takes two arguments in this context.  
+>  
+
+3 - Confirm using the == operator that the literal and named constructors from the previous two exercises are identical. 
+>  
+
+## Section 4.4.2 - Class inheritance
+1 - What is the class hierarchy for a range? For a hash? For a symbol?  
+>  
+
+2 - Confirm that the method shown in Listing 4.15 works even if we replace self.reverse with just reverse.  
+>  
+
+## Section 4.4.3 - Modifying built-in classes
+1 - Verify that “racecar” is a palindrome and “onomatopoeia” is not. What about the name of the South Indian language “Malayalam”? Hint: Downcase it first.  
+>  
+
+2 - Using Listing 4.16 as a guide, add a shuffle method to the String class. Hint: Refer to Listing 4.12.
+Verify that Listing 4.16 works even if you remove self..   
+>  
+
+## Section 4.4.4 - A controller class
+1 - By running the Rails console in the toy app’s directory from Chapter 2, confirm that you can create a user object using User.new.  
+>  
+
+2 - Determine the class hierarchy of the user object.  
+>  
+
+## Section 4.4.5 - A user class
+1 - In the example User class, change from name to separate first and last name attributes, and then add a method called full_name that returns the first and last names separated by a space. Use it to replace the use of name in the formatted email method.  
+>  
+
+2 - Add a method called alphabetical_name that returns the last name and first name separated by comma-space.  
+>  
+
+3 - Verify that full_name.split is the same as alphabetical_name.split(’, ’).reverse.  
+>  
