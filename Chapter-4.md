@@ -153,25 +153,61 @@ return `rnd_str`
 
 ## Section 4.4.2 - Class inheritance
 1 - What is the class hierarchy for a range? For a hash? For a symbol?  
->  
+>  Range [Class > Module > Object > BasicObject]  
+hash [Integer > Numeric > Object > BasicObject]  
+symbol [Class > Module > Object > BasicObject]
 
 2 - Confirm that the method shown in Listing 4.15 works even if we replace self.reverse with just reverse.  
->  
+> `>> class Word < String`  
+`>> def palindrome?`  
+`>> self == reverse`  
+`>> end`  
+`>> end`  
+`=> :palindrome?`  
+`>> s = Word.new("level")`  
+`=> "level"`  
+`>> s.palindrome?`  
+`=> true`  
+It Work's!
 
 ## Section 4.4.3 - Modifying built-in classes
 1 - Verify that “racecar” is a palindrome and “onomatopoeia” is not. What about the name of the South Indian language “Malayalam”? Hint: Downcase it first.  
->  
+> `?> class String`  
+`>> def palindrome?`  
+`>> self == reverse`  
+`>> end`  
+`>> end`  
+`=> :palindrome?`  
+`>> "racecar".palindrome?`  
+`=> true`  
+`>> "onomatopoeia".palindrome?`  
+`=> false`  
+`>> "Malayalam".downcase.palindrome?`  
+`=> true`  
+ 
 
 2 - Using Listing 4.16 as a guide, add a shuffle method to the String class. Hint: Refer to Listing 4.12.
-Verify that Listing 4.16 works even if you remove self..   
->  
+Verify that Listing 4.16 works even if you remove self.  
+>  `self.split('').shuffle.join`  
 
 ## Section 4.4.4 - A controller class
 1 - By running the Rails console in the toy app’s directory from Chapter 2, confirm that you can create a user object using User.new.  
->  
+> `>> User.new`  
+`=> #<User id: nil, name: nil, email: nil, created_at: nil, updated_at: nil>`  
+
 
 2 - Determine the class hierarchy of the user object.  
->  
+> `>> user.class`  
+`=> User(id: integer, name: string, email: string, created_at: datetime, updated_at: datetime)`  
+`>> user.class.superclass`  
+`=> ApplicationRecord(abstract)`  
+`>> user.class.superclass.superclass`  
+`=> ActiveRecord::Base`  
+`>> user.class.superclass.superclass.superclass`  
+`=> Object`  
+`>> user.class.superclass.superclass.superclass.superclass`  
+`=> BasicObject`  
+`>> user.class.superclass.superclass.superclass.superclass.superclass`  
 
 ## Section 4.4.5 - A user class
 1 - In the example User class, change from name to separate first and last name attributes, and then add a method called full_name that returns the first and last names separated by a space. Use it to replace the use of name in the formatted email method.  
