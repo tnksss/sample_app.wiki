@@ -140,13 +140,16 @@ return `rnd_str`
 >    `{"a" => 100, "b" => 300}`    
 ## Section 4.4.1 - Constructors
 1 - What is the literal constructor for the range of integers from 1 to 10?
->
+> `literal_cnstrct_range = (1..10)`  
+`=> 1..10`  
 
 2 - What is the constructor using the Range class and the new method? Hint: new takes two arguments in this context.  
->  
+> `range = Range.new(1,10)`  
+`=> 1..10`  
 
-3 - Confirm using the == operator that the literal and named constructors from the previous two exercises are identical. 
->  
+3 - Confirm using the == operator that the literal and named constructors from the previous two exercises are identical.  
+> `literal_cnstrct_range == range`  
+> `=> true`  
 
 ## Section 4.4.2 - Class inheritance
 1 - What is the class hierarchy for a range? For a hash? For a symbol?  
