@@ -11,10 +11,10 @@
 
 ## Section 5.1.2 - Bootstrap and custom CSS5.
 1 - Using code like that shown in Listing 5.10, comment out the cat image from Section 5.1.1.1. Verify using a web inspector that the HTML for the image no longer appears in the page source.  
->
+> With # on line, the image does not appear in the source code.  
 
 2 - By adding the CSS in Listing 5.11 to custom.scss, hide all images in the application—currently just the Rails logo on the Home page). Verify with a web inspector that, although the image doesn’t appear, the HTML source is still present.
->
+> With display:none, the image doesn't appear on the view, but the code is still present on the source-code.
 
 ## Section 5.1.3 - Partials
 1 - Replace the default Rails head with the call to render shown in Listing 5.18. Hint: For convenience, cut the default header rather than just deleting it.
