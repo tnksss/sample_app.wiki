@@ -1,13 +1,13 @@
 # Chapter 5 - Filling in the layout
 ## Section 5.1.1 - Site navigation
 1 - It’s well-known that no web page is complete without a cat image. Using the command in Listing 5.4, arrange to download the kitten pic shown in Figure 5.3.  
-> 
+> ![dl image](https://image.ibb.co/bNdd4F/Captura_de_tela_de_2017_09_07_21_45_29.png)
 
-2 - Using the mv command, move kitten.jpg to the correct asset directory for images (Section 5.2.1).
->
+2 - Using the mv command, move kitten.jpg to the correct asset directory for images (Section 5.2.1).  
+> `$ mv kitten.jpg app/assets/images/`
 
-3 - Using image_tag, add kitten.jpg to the Home page, as shown in Figure 5.4. 
->
+3 - Using image_tag, add kitten.jpg to the Home page, as shown in Figure 5.4.   
+> `<%= link_to image_tag("kitten.jpg", alt: "Kitten")`  
 
 ## Section 5.1.2 - Bootstrap and custom CSS5.
 1 - Using code like that shown in Listing 5.10, comment out the cat image from Section 5.1.1.1. Verify using a web inspector that the HTML for the image no longer appears in the page source.  
