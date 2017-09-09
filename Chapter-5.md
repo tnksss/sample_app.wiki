@@ -38,12 +38,13 @@
 
 ## Section 5.3.2 - Rails routes
 1 - It’s possible to use a named route other than the default using the as: option. Drawing inspiration from this famous Far Side comic strip, change the route for the Help page to use helf (Listing 5.29).
->
+> ![](https://image.ibb.co/j90nGv/Captura_de_tela_de_2017_09_09_14_09_33.png)
 
 2 - Confirm that the tests are now red. Get them to green by updating the route in Listing 5.28.
->
+> ![](https://image.ibb.co/j90nGv/Captura_de_tela_de_2017_09_09_14_09_33.png)
 
 3 - Revert the changes from these exercises using Undo. 
+> The changes are undone.  
 
 ## Section 5.3.3 - Using named routes
 1 - Update the layout links to use the helf route from Listing 5.29.
@@ -54,17 +55,22 @@
 
 ## Section 5.3.4 - Layout link tests
 1 - In the footer partial, change about_path to contact_path and verify that the tests catch the error.
-> 
+> ![](https://image.ibb.co/kciKeF/Captura_de_tela_de_2017_09_09_14_49_58.png)
 
 2 - It’s convenient to use the full_title helper in the tests by including the Application helper into the test helper, as shown in Listing 5.35. We can then test for the right title using code like Listing 5.36. This is brittle, though, because now any typo in the base title (such as “Ruby on Rails Tutoial”) won’t be caught by the test suite. Fix this problem by writing a direct test of the full_title helper, which involves creating a file to test the application helper and then filling in the code indicated with FILL_IN in Listing 5.37. (Listing 5.37 uses assert_equal <expected>, <actual>, which verifies that the expected result matches the actual value when compared with the == operator.)  
->
+> `assert_equal full_title, "Ruby on Rails Tutorial Sample App"`  
+`assert_equal full_title("Help"), "Help | " . full_title`  
+
+> `Finished in 0.361666s, 2.7650 runs/s, 16.5899 assertions/s.`  
+`1 runs, 6 assertions, 0 failures, 0 errors, 0 skips`  
+
 
 ## Section 5.4.1 - Users controller
 1 - Per Table 5.1, change the route in Listing 5.41 to use signup_path instead of users_new_url.
->
+> `get  '/signup',  to: 'users#new'`
 
 2 - The route in the previous exercise doesn’t yet exist, so confirm that the tests are now red. (This is intended to help us get comfortable with the red/green flow of Test Driven Development (TDD, Box 3.3); we’ll get the tests back to green in Section 5.4.2.) 
->  
+>  ![](https://image.ibb.co/ntU0KF/Captura_de_tela_de_2017_09_09_15_30_14.png)
 
 ## Section 5.4.2 - Signup URL
 1 - If you didn’t solve the exercise in Section 5.4.1.1, change the test in Listing 5.41 to use the named route signup_path. Because of the route defined in Listing 5.43, this test should initially be green.
