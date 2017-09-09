@@ -67,18 +67,32 @@
 
 ## Section 5.4.1 - Users controller
 1 - Per Table 5.1, change the route in Listing 5.41 to use signup_path instead of users_new_url.
-> `get  '/signup',  to: 'users#new'`
+> `get  users_new_url` to `get signup_path`
 
 2 - The route in the previous exercise doesn’t yet exist, so confirm that the tests are now red. (This is intended to help us get comfortable with the red/green flow of Test Driven Development (TDD, Box 3.3); we’ll get the tests back to green in Section 5.4.2.) 
->  ![](https://image.ibb.co/ntU0KF/Captura_de_tela_de_2017_09_09_15_30_14.png)
+> `Error:`  
+`UsersControllerTest#test_should_get_new:`  
+`NameError: undefined local variable or method 'signup_path' for #<UsersControllerTest:0x000000036977d0>`  
+    `test/controllers/users_controller_test.rb:5:in 'block in <class:UsersControllerTest>'`  
 
 ## Section 5.4.2 - Signup URL
 1 - If you didn’t solve the exercise in Section 5.4.1.1, change the test in Listing 5.41 to use the named route signup_path. Because of the route defined in Listing 5.43, this test should initially be green.
-> 
+> exercise was resolved at that time.
 
 2 - In order to verify the correctness of the test in the previous exercise, comment out the signup route to get to red, then uncomment to get to green.
-> 
+> with #
+`Error:`  
+`UsersControllerTest#test_should_get_new:`  
+`NoMethodError: undefined method `response_code' for nil:NilClass`  
+    `test/controllers/users_controller_test.rb:6:in `block in <class:UsersControllerTest>'`  
+
+> without #
+`Finished in 0.409522s, 14.6512 runs/s, 36.6281 assertions/s.`  
+`6 runs, 15 assertions, 0 failures, 0 errors, 0 skips`  
 
 3 - In the integration test from Listing 5.32, add code to visit the signup page using the get method and verify that the resulting page title is correct. Hint: Use the full_title helper as in Listing 5.36. 
-> 
+> `get signup_path`  
+`assert_select "title", full_title("Sign up")`  
 
+> `Finished in 0.418815s, 2.3877 runs/s, 16.7138 assertions/s.`  
+`1 runs, 7 assertions, 0 failures, 0 errors, 0 skips`
