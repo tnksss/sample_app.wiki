@@ -17,18 +17,24 @@
 > With display:none, the image doesn't appear on the view, but the code is still present on the source-code.
 
 ## Section 5.1.3 - Partials
-1 - Replace the default Rails head with the call to render shown in Listing 5.18. Hint: For convenience, cut the default header rather than just deleting it.
->
+1 - Replace the default Rails head with the call to render shown in Listing 5.18. Hint: For convenience, cut the default header rather than just deleting it.  
+> `<%= render 'layouts/rails_default' %>`
 
 2 - Because we haven’t yet created the partial needed by Listing 5.18, the tests should be red. Confirm that this is the case.
->
+> ![](https://image.ibb.co/fAqw8a/Captura_de_tela_de_2017_09_08_10_49_07.png)
 
 3 - Create the necessary partial in the layouts directory, paste in the contents, and verify that the tests are now green again. 
-> 
+> > `touch app/views/layouts/_rails_default.html.erb`
+
+> `<%= csrf_meta_tags %>`  
+    `<%= stylesheet_link_tag    'application', media: 'all',`  
+                                              `'data-turbolinks-track': 'reload' %>`  
+    `<%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>`  
+![](https://image.ibb.co/m3LhEF/Captura_de_tela_de_2017_09_08_10_53_45.png)
 
 ## Section 5.2 - Sass and the asset pipeline
 1 - As suggested in Section 5.2.2, go through the steps to convert the footer CSS from Listing 5.17 to Listing 5.20 to SCSS by hand.  
->
+> Changes in the footer were performed  
 
 ## Section 5.3.2 - Rails routes
 1 - It’s possible to use a named route other than the default using the as: option. Drawing inspiration from this famous Far Side comic strip, change the route for the Help page to use helf (Listing 5.29).
