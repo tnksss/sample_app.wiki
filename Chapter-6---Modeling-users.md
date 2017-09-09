@@ -7,10 +7,10 @@
 > `$ rails db:rollback`
 
 After running this command, examine db/schema.rb to confirm that the rollback was successful. (See Box 3.1 for another technique useful for reversing migrations.) Under the hood, this command executes the drop_table command to remove the users table from the database. The reason this works is that the change method knows that drop_table is the inverse of create_table, which means that the rollback migration can be easily inferred. In the case of an irreversible migration, such as one to remove a database column, it is necessary to define separate up and down methods in place of the single change method. Read about migrations in the Rails Guides for more information.  
->  
+>  The db/schema.db file as been cleaned.
 
-3 - Re-run the migration by executing rails db:migrate again. Confirm that the contents of db/schema.rb have been restored. 
->
+3 - Re-run the migration by executing rails db:migrate again. Confirm that the contents of db/schema.rb have been restored.  
+> contents of db/schema.rb have been restored  
 
 ## Section 6.1.2 - The model file
 1 - In a Rails console, use the technique from Section 4.4.4 to confirm that User.new is of class User and inherits from ApplicationRecord.
