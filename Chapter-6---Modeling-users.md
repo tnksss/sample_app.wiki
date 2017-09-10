@@ -14,10 +14,18 @@ After running this command, examine db/schema.rb to confirm that the rollback wa
 
 ## Section 6.1.2 - The model file
 1 - In a Rails console, use the technique from Section 4.4.4 to confirm that User.new is of class User and inherits from ApplicationRecord.
->  
+> `>> User.new.class`  
+`=> User(id: integer, name: string, email: string, created_at: datetime, updated_at: datetime)`  
+`>> User.new.class.superclass`  
+`=> ApplicationRecord(abstract)`  
 
 2 - Confirm that ApplicationRecord inherits from ActiveRecord::Base.  
->
+> `>> User.new.class`  
+`=> User(id: integer, name: string, email: string, created_at: datetime, updated_at: datetime)`  
+`>> User.new.class.superclass`  
+`=> ApplicationRecord(abstract)`  
+`>> User.new.class.superclass.superclass`  
+`=> ActiveRecord::Base`
 
 ## Section 6.1.3 - Creating user objects
 1 - Confirm that user.name and user.email are of class String.  
