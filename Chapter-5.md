@@ -55,7 +55,8 @@ _header.html.erb `<li><%= link_to "Help",    helf_path %></li>`
 
 
 2 - Revert the changes using Undo.
->  
+> routes.rb `get  '/help',    to: 'static_pages#help'`  
+_header.html.erb `<li><%= link_to "Help",    help_path %></li>`
 
 ## Section 5.3.4 - Layout link tests
 1 - In the footer partial, change about_path to contact_path and verify that the tests catch the error.
