@@ -48,7 +48,11 @@
 
 ## Section 5.3.3 - Using named routes
 1 - Update the layout links to use the helf route from Listing 5.29.
-> 
+> routes.rb `get  '/help',    to: 'static_pages#help', as: 'helf'`  
+_header.html.erb `<li><%= link_to "Help",    helf_path %></li>`
+
+
+
 
 2 - Revert the changes using Undo.
 >  
