@@ -83,10 +83,10 @@ After running this command, examine db/schema.rb to confirm that the rollback wa
 
 ## Section 6.2.1 - A validity test
 1 - In the console, confirm that a new user is currently valid.  
-> 
+> False. Created for test only
 
 2 - Confirm that the user created in Section 6.1.3 is also valid. 
->  
+>  False. Only existed during that session on the rails console.
 
 ## Section 6.2.2 - Validating presence
 1 - Make a new user called u and confirm that it’s initially invalid. What are the full error messages?
