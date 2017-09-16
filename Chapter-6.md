@@ -29,30 +29,57 @@ After running this command, examine db/schema.rb to confirm that the rollback wa
 
 ## Section 6.1.3 - Creating user objects
 1 - Confirm that user.name and user.email are of class String.  
->
+> `>> user.name.class`  
+`=> String`  
+`>> user.email.class`  
+`=> String`  
 
-2 - Of what class are the created_at and updated_at attributes? 
->  
+2 - Of what class are the created_at and updated_at attributes?  
+> `>> user.created_at.class`  
+`=> ActiveSupport::TimeWithZone`  
+`>> user.updated_at.class`  
+`=> ActiveSupport::TimeWithZone`  
 
 ## Section 6.1.4 - Finding user objects
 1 - Find the user by name. Confirm that find_by_name works as well. (You will often encounter this older style of find_by in legacy Rails applications.)  
->
+> `>> User.find_by_name("Michael Hartl")`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."name" = ? LIMIT ?  [["name", "Michael Hartl"], ["LIMIT", 1]]`  
+`=> #<User id: 1, name: "Michael Hartl", email: "mhartl@example.com", created_at: "2017-09-16 14:31:15", updated_at: "2017-09-16 14:31:15">`  
+
+> It Works!
+
 
 2 - For most practical purposes, User.all acts like an array, but confirm that in fact it’s of class User::ActiveRecord_Relation.  
->
+> `>> User.all.class`  
+`=> User::ActiveRecord_Relation`  
+
 
 3 - Confirm that you can find the length of User.all by passing it the length method (Section 4.2.3). Ruby’s ability to manipulate objects based on how they act rather than on their formal class type is called duck typing, based on the aphorism that “If it looks like a duck, and it quacks like a duck, it’s probably a duck.”   
->
+> `>> User.all.length`  
+  `User Load (0.3ms)  SELECT "users".* FROM "users"`  
+`=> 2`  
+
 
 ## Section 6.1.5 - Updating user objects  
 1 - Update the user’s name using assignment and a call to save.  
->
+> `>> user.name = "Robson Barbosa"`  
+`=> "Robson Barbosa"`  
+`>> user.save`  
+   `(0.2ms)  SAVEPOINT active_record_1`  
+  `SQL (0.3ms)  UPDATE "users" SET "name" = ?, "updated_at" = ? WHERE "users"."id" = ?  [["name", "Robson Barbosa"], ["updated_at", "2017-09-16 15:12:00.314527"], ["id", 1]]`  
+   `(0.1ms)  RELEASE SAVEPOINT active_record_1`  
+`=> true`  
 
 2 - Update the user’s email address using a call to update_attributes.  
->
+> `>> user.update_attribute(:email, "robson@tsi.com")`  
+   `(0.2ms)  SAVEPOINT active_record_1`  
+  `SQL (0.4ms)  UPDATE "users" SET "email" = ?, "updated_at" = ? WHERE "users"."id" = ?  [["email", "robson@tsi.com"], ["updated_at", "2017-09-16 15:14:25.363318"], ["id", 1]]`  
+   `(0.1ms)  RELEASE SAVEPOINT active_record_1`  
+`=> true`  
 
 3 - Confirm that you can change the magic columns directly by updating the created_at column using assignment and a save. Use the value 1.year.ago, which is a Rails way to create a timestamp one year before the present time. 
->
+> `>> user.created_at = 1.year.ago`  
+`=> Fri, 16 Sep 2016 15:17:13 UTC +00:00`  
 
 ## Section 6.2.1 - A validity test
 1 - In the console, confirm that a new user is currently valid.  
