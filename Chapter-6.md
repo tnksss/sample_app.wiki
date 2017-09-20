@@ -126,10 +126,18 @@ After running this command, examine db/schema.rb to confirm that the rollback wa
 
 ## Section 6.2.5 - Uniqueness validation
 1 - Add a test for the email downcasing from Listing 6.32, as shown in Listing 6.33. This test uses the reload method for reloading a value from the database and the assert_equal method for testing equality. To verify that Listing 6.33 tests the right thing, comment out the before_save line to get to red, then uncomment it to get to green.  
->
+> with comment:  
+`Finished in 0.508783s, 29.4821 runs/s, 66.8261 assertions/s.`  
+`15 runs, 34 assertions, 1 failures, 0 errors, 0 skips`
+
+> without comment:  
+`Finished in 0.512783s, 29.2521 runs/s, 66.3048 assertions/s.`  
+`15 runs, 34 assertions, 0 failures, 0 errors, 0 skips`  
 
 2 - By running the test suite, verify that the before_save callback can be written using the “bang” method email.downcase! to modify the email attribute directly, as shown in Listing 6.34.   
->
+> GREEN!  
+`Finished in 0.521107s, 28.7849 runs/s, 65.2458 assertions/s.`  
+`15 runs, 34 assertions, 0 failures, 0 errors, 0 skips`  
 
 ## Section 6.3.2 - User has secure password
 1 - Confirm that a user with valid name and email still isn’t valid overall.  
