@@ -141,24 +141,36 @@ After running this command, examine db/schema.rb to confirm that the rollback wa
 
 ## Section 6.3.2 - User has secure password
 1 - Confirm that a user with valid name and email still isn’t valid overall.  
->
+> `>> user = User.new(name: "Robson", email: "robson@tsi.com")`  
+`=> #<User id: nil, name: "Robson", email: "robson@tsi.com", created_at: nil, updated_at: nil, password_digest: nil>`  
+`>> user.valid?`  
+  `User Exists (0.3ms)  SELECT  1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER(?) LIMIT ?  [["email", "robson@tsi.com"], ["LIMIT", 1]]`  
+`=> false`  
 
 2 - What are the error messages for a user with no password?  
->
+> `>> user.errors[:password]`  
+`=> ["can't be blank"]`  
 
 ## Section 6.3.3 - Minimum password standards
 1 - Confirm that a user with valid name and email but a too-short password isn’t valid.  
->  
-
+> `>> user = User.new(name: "Robson", email: "robson@tsi.com", password: "abc")`  
+`=> #<User id: nil, name: "Robson", email: "robson@tsi.com", created_at: nil, updated_at: nil, password_digest: "a0$u1VBT4ml/1TG6Jv8Wn5MSuCEE9WH78NLSsweZCNLVLS...">`  
+`>> user.valid?`  
+  `User Exists (0.2ms)  SELECT  1 AS one FROM "users" WHERE LOWER("users"."email") = LOWER(?) LIMIT ?  [["email", "robson@tsi.com"], ["LIMIT", 1]]`  
+`=> false`  
+  
 2 - What are the associated error messages?  
->  
+> `>> user.errors.messages`  
+`=> {:password=>["is too short (minimum is 6 characters)"]}`  
 
 ## Section 6.3.4 - Creating and authenticating a user
 1 - Quit and restart the console, and then find the user created in this section.
->  
+> `>> user = User.find_by(email: "mhartl@example.com")`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?  [["email", "mhartl@example.com"], ["LIMIT", 1]]`  
+`=> #<User id: 1, name: "Michael Hartl", email: "mhartl@example.com", created_at: "2017-09-20 02:07:15", updated_at: "2017-09-20 02:07:15", password_digest: "a0$qSCo0kZm6evVFhppp5hiV.zE3V9NDdYnA8yYKW0tPY....">`  
 
 2 - Try changing the name by assigning a new name and calling save. Why didn’t it work?  
->  
+> Because when save is called, the check does not find the password attribute 
 
 3 - Update user’s name to use your name. Hint: The necessary technique is covered in Section 6.1.5. 
->  
+> `user.update_attribute(:name, "Robson Barbosa")`
