@@ -5,30 +5,32 @@
 Action: about
 
 2 - In the Rails console, pull the first user out of the database and assign it to the variable user. What is the output of puts user.attributes.to_yaml? Compare this to using the y method via y user.attributes. 
->
+> ![](https://image.ibb.co/iPCy65/Captura_de_tela_de_2017_09_23_12_48_38.png)  
+The two methods have the same output, but the second is shorter.
 
 ## Section 7.1.2 - A Users resource
 1 - Using embedded Ruby, add the created_at and updated_at “magic column” attributes to the user show page from Listing 7.4.
->
+> `<%= @user.created_at %>, <%= @user.updated_at %> `
 
 2 - Using embedded Ruby, add Time.now to the user show page. What happens when you refresh the browser? 
->
+> Time is updated.
 
 ## Section 7.1.3 - Debugger
 1 - With the debugger in the show action as in Listing 7.6, hit /users/1. Use puts to display the value of the YAML form of the params hash. Hint: Refer to the relevant exercise in Section 7.1.1.1. How does it compare to the debug information shown by the debug method in the site template?
->
+> Through the params[:id] searched in byebug console, one can check if the id shown in the view corresponds to the id of the database.
 
 2 - Put the debugger in the User new action and hit /users/new. What is the value of @user? 
->
+> ![](https://image.ibb.co/f3qCYk/Captura_de_tela_de_2017_09_23_13_43_10.png)
 
 ## Section 7.1.4 - A Gravatar image and a sidebar
 1 - Associate a Gravatar with your primary email address if you haven’t already. What is the MD5 hash associated with the image?
->
+> 8ee1d62ef6c2d682c64965549a7f0a52
 
-2 - Verify that the code in Listing 7.12 allows the gravatar_for helper defined in Section 7.1.4 to take an optional size parameter, allowing code like gravatar_for user, size: 50 in the view. (We’ll put this improved helper to use in Section 10.3.1.)
->
+2 - Verify that the code in Listing 7.12 allows the gravatar_for helper defined in Section 7.1.4 to take an optional size parameter, allowing code like gravatar_for user, size: 50 in the view. (We’ll put this improved helper to use in Section 10.3.1.)  
+> Implementing and working additional parameters.
 
 3 - The options hash used in the previous exercise is still commonly used, but as of Ruby 2.0 we can use keyword arguments instead. Confirm that the code in Listing 7.13 can be used in place of Listing 7.12. What are the diffs between the two? 
+> 
 
 ## Section 7.2.1 - Using `form_for`
 1 - In Listing 7.15, replace :name with :nome. What error message do you get as a result?
