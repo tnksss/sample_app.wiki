@@ -68,10 +68,11 @@ permitted: false
 
 ## Section 7.3.4 - A test for invalid submission
 1 - Write a test for the error messages implemented in Listing 7.20. How detailed you want to make your tests is up to you; a suggested template appears in Listing 7.25.
->
+> `assert_select 'div#error_explanation'`  
+    `assert_select 'div.alert-danger'`  
 
 2 - The URLs for an unsubmitted signup form and for a submitted signup form are /signup and /users, respectively, which don’t match. This is due to our use of a custom named route in the former case (added in Listing 5.43) and a default RESTful route in the latter case (Listing 7.3). Resolve this discrepancy by adding the code shown in Listing 7.26 and Listing 7.27. Submit the new form to confirm that both cases now use the same /signup URL. Are the tests still green? Why?
->
+> Both ways are with `/signup`. Test still GREEN. 
 
 3 - Update the post in Listing 7.25 to use the new URL from the previous exercise. Confirm that the tests are still green.
 >
@@ -81,24 +82,30 @@ permitted: false
 
 ## Section 7.4.1 - The finished signup form
 1 - Using the Rails console, verify that a user is in fact created when submitting valid information.
->
+> `>> user.find(2)`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]`  
+`=> #<User id: 2, name: "Foobar", email: "foobar@invalid.com", created_at: "2017-09-24 22:44:13", updated_at: "2017-09-24 22:44:13", password_digest: "a0$fwzbvnxDM14QCTJdKXqvA.M0Nl9gRXDRgUEUjECAtXB...">`  
 
 2 - Confirm by updating Listing 7.28 and submitting a valid user that redirect_to user_url(@user) has the same effect as redirect_to @user. 
->
+> Updated. Both way has the same effect.
 
 ## Section 7.4.2 - The flash
 1 - In the console, confirm that you can use interpolation (Section 4.2.2) to interpolate a raw symbol. For example, what is the return value of "#{:success}"?
->
+> `=> "success"`  
 
 2 - How does the previous exercise relate to the flash iteration shown in Listing 7.30? 
->
+> 
 
 ## Section 7.4.3 - The first signup
 1 - Using the Rails console, find by the email address to double-check that the new user was actually created. The result should look something like Listing 7.32.
->
+> `>> User.find(email: "example@railstutorial.org")`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", nil], ["LIMIT", 1]]`  
+`ActiveRecord::RecordNotFound: Couldn't find User with 'id'={:email=>"example@railstutorial.org"}`  
+	`from (irb):1`  
 
 2 - Create a new user with your primary email address. Verify that the Gravatar correctly appears. 
-> 
+> It Works.
+![](https://image.ibb.co/eVqHZQ/Captura_de_tela_de_2017_09_24_20_35_39.png)
 
 ## Section 7.4.4 - A test for valid submission
 1 - Write a test for the flash implemented in Section 7.4.2. How detailed you want to make your tests is up to you; a suggested ultra-minimalist template appears in Listing 7.34, which you should complete by replacing FILL_IN with the appropriate code. (Even testing for the right key, much less the text, is likely to be brittle, so I prefer to test only that the flash isn’t empty.)
