@@ -30,14 +30,15 @@ The two methods have the same output, but the second is shorter.
 > Implementing and working additional parameters.
 
 3 - The options hash used in the previous exercise is still commonly used, but as of Ruby 2.0 we can use keyword arguments instead. Confirm that the code in Listing 7.13 can be used in place of Listing 7.12. What are the diffs between the two? 
-> 
+> In listing 7.12 the parameter is inserted through a hash and in listing 7.13 it happens through a keyword argument. Listing 7.12 seems more repetitive.
 
 ## Section 7.2.1 - Using `form_for`
 1 - In Listing 7.15, replace :name with :nome. What error message do you get as a result?
->
+> ActionView::Template::Error (undefined method `nome' for #<User:0x007f170c63beb8>
+
 
 2 - Confirm by replacing all occurrences of f with foobar that the name of the block variable is irrelevant as far as the result is concerned. Why might foobar nevertheless be a bad choice? 
->
+> After the changes, the results is the same. Because "foobar" has no significance in the context.
 
 ## Section 7.2.2 - Signup form HTML
 1 - Learn Enough HTML to Be Dangerous, in which all HTML is written by hand, doesn’t cover the form tag. Why not? 
@@ -45,14 +46,25 @@ The two methods have the same output, but the second is shorter.
 
 ## Section 7.3.2 - Strong parameters
 1 - By hitting the URL /users/new?admin=1, confirm that the admin attribute appears in the params debug information. 
->
+> --- !ruby/object:ActionController::Parameters  
+parameters: !ruby/hash:ActiveSupport::HashWithIndifferentAccess  
+  admin: '1'  
+  controller: users  
+  action: new  
+permitted: false  
 
 ## Section 7.3.3 - Signup error messages
 1 - Confirm by changing the minimum length of passwords to 5 that the error message updates automatically as well.
->
+> Yes!
+![](https://image.ibb.co/n4JAok/Captura_de_tela_de_2017_09_24_18_54_54.png)
 
 2 - How does the URL on the unsubmitted signup form (Figure 7.12) compare to the URL for a submitted signup form (Figure 7.18)? Why don’t they match? 
->
+> Due to condition added to users_controller.  
+`if @user.save`  
+      `redirect_to @user`  
+    `else`  
+      `render 'new'`  
+    `end`  
 
 ## Section 7.3.4 - A test for invalid submission
 1 - Write a test for the error messages implemented in Listing 7.20. How detailed you want to make your tests is up to you; a suggested template appears in Listing 7.25.
