@@ -105,25 +105,26 @@ permitted: false
 
 2 - Create a new user with your primary email address. Verify that the Gravatar correctly appears. 
 > It Works.
-![](https://image.ibb.co/eVqHZQ/Captura_de_tela_de_2017_09_24_20_35_39.png)
+![](https://image.ibb.co/jXOhJk/Captura_de_tela_de_2017_09_24_21_22_30.png)
 
 ## Section 7.4.4 - A test for valid submission
 1 - Write a test for the flash implemented in Section 7.4.2. How detailed you want to make your tests is up to you; a suggested ultra-minimalist template appears in Listing 7.34, which you should complete by replacing FILL_IN with the appropriate code. (Even testing for the right key, much less the text, is likely to be brittle, so I prefer to test only that the flash isn’t empty.)
-> 
+> `assert_not flash.empty?`
 
 2 - As noted above, the flash HTML in Listing 7.31 is ugly. Verify by running the test suite that the cleaner code in Listing 7.35, which uses the Rails content_tag helper, also works.
->
+> ![](https://image.ibb.co/gvn6B5/Captura_de_tela_de_2017_09_24_20_49_59.png)
 
-3 - Verify that the test fails if you comment out the redirect line in Listing 7.28.
->
+3 - Verify that the test fails if you comment out the redirect line in Listing 7.28.  
+> `Finished in 0.580631s, 32.7230 runs/s, 68.8906 assertions/s.`  
+`19 runs, 40 assertions, 0 failures, 1 errors, 0 skips`  
 
 4 - Suppose we changed @user.save to false in Listing 7.28. How does this change verify that the assert_difference block is testing the right thing? 
->
+> Due to this change, the test will be performed by `assert_no_difference`.
 
 ## Section 7.5.3 - Production deployment
 1 - Confirm on your browser that the SSL lock and https appear.
->
+> ![](https://image.ibb.co/dCNEW5/Captura_de_tela_de_2017_09_24_21_25_18.png)
 
 2 - Create a user on the production site using your primary email address. Does your Gravatar appear correctly? 
->
+> ![](https://image.ibb.co/dCNEW5/Captura_de_tela_de_2017_09_24_21_25_18.png)
 
