@@ -1,0 +1,64 @@
+# Chapter 8 - Basic Login
+## Section 8.1.1 - Sessions controller
+1 - What is the difference between GET login_path and POST login_path?  
+>  
+
+2 - By piping the results of rails routes to grep, list all the routes associated with the Users resource. Do the same for Sessions. How many routes does each resource have?
+>
+
+## Section 8.1.2 - Login form
+1 - Submissions from the form defined in Listing 8.4 will be routed to the Session controller’s create action. How does Rails know to do this?
+>
+
+## Section 8.1.3 - Finding and authenticating a user  
+1 - Using the Rails console, confirm each of the values in Table 8.2. Start with user = nil, and then use user = User.first. Hint: To coerce the result to a boolean value, use the bang-bang trick from Section 4.2.3, as in !!(user && user.authenticate(’foobar’)).  
+>
+
+## Section 8.1.5 A flash test
+1 - Verify in your browser that the sequence from Section 8.1.4 works correctly, i.e., that the flash message disappears when you click on a second page. 
+>
+
+## Section 8.2.1 - The log_in method
+1 - Log in with a valid user and inspect your browser’s cookies. What is the value of the session content? Hint: If you don’t know how to view your browser’s cookies, Google for it (Box 1.1). 
+>
+
+2 - What is the value of the Expires attribute from the previous exercise? 
+>
+
+## Section 8.2.2 - Current user
+1 - Confirm at the console that User.find_by(id: ...) returns nil when the corresponding user doesn’t exist. 
+>
+
+2 - In a Rails console, create a session hash with key :user_id. By following the steps in Listing 8.17, confirm that the ||= operator works as required. 
+>
+
+## Section 8.2.3 - Changing the layout links
+1 - Using the cookie inspector in your browser (Section 8.2.1.1), remove the session cookie and confirm that the layout links revert to the non-logged-in state. 
+>
+
+2 - Log in again, confirming that the layout links change correctly. Then quit your browser and start it again to confirm that the layout links revert to the non-logged-in state. (If your browser has a “remember where I left off” feature that automatically restores the session, be sure to disable it in this step (Box 1.1).) 
+>
+
+## Section 8.2.4 - Testing layout changes
+1 - Delete the bang ! in the Session helper’s logged_in? method and confirm that the test in Listing 8.23 is red.
+>
+
+2 - Restore the ! to get back to green. 
+>
+
+# Section 8.2.5 - Login upon signup
+1 - Is the test suite red or green if you comment out the log_in line in Listing 8.25?
+>
+
+2 - By using your text editor’s ability to comment out code, toggle back and forth between commenting out code in Listing 8.25 and confirm that the test suite toggles between red and green. (You will need to save the file between toggles.) 
+>
+
+## Section 8.3 Logging out
+1 - Confirm in a browser that the “Log out” link causes the correct changes in the site layout. What is the correspondence between these changes and the final three steps in Listing 8.31?
+>
+
+2 - By checking the site cookies, confirm that the session is correctly removed after logging out. 
+>
+
+
+
