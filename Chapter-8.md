@@ -38,10 +38,20 @@ Post: Send data for session validation and creation.
 
 ## Section 8.2.2 - Current user
 1 - Confirm at the console that User.find_by(id: ...) returns nil when the corresponding user doesn’t exist. 
->
+> `>> User.find_by(id: 7)`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 7], ["LIMIT", 1]]`  
+`=> nil`  
 
 2 - In a Rails console, create a session hash with key :user_id. By following the steps in Listing 8.17, confirm that the ||= operator works as required. 
->
+> `>> @current_user ||= User.find_by(id: session[:user_id])`  
+  `User Load (0.6ms)  SELECT  "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT ?  [["LIMIT", 1]]`  
+`=> nil`  
+`>> session[:user_id] = User.first.id`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+`=> 1`  
+`>> @current_user ||= User.find_by(id: session[:user_id])`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]`  
+`=> #<User id: 1, name: "Rails Tutorial", email: "example@railstutorial.org", created_at: "2017-09-24 23:29:37", updated_at: "2017-09-24 23:29:37", password_digest: "a0/Ufg3UYvD/u19UVlfYqR.pNjrP5UvUYOWpxrrV7er2...">`  
 
 ## Section 8.2.3 - Changing the layout links
 1 - Using the cookie inspector in your browser (Section 8.2.1.1), remove the session cookie and confirm that the layout links revert to the non-logged-in state. 
