@@ -55,7 +55,7 @@ Post: Send data for session validation and creation.
 
 ## Section 8.2.3 - Changing the layout links
 1 - Using the cookie inspector in your browser (Section 8.2.1.1), remove the session cookie and confirm that the layout links revert to the non-logged-in state. 
->
+> After the cookie was removed, the user was no longer logged in.
 
 2 - Log in again, confirming that the layout links change correctly. Then quit your browser and start it again to confirm that the layout links revert to the non-logged-in state. (If your browser has a “remember where I left off” feature that automatically restores the session, be sure to disable it in this step (Box 1.1).) 
 >
