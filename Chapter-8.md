@@ -58,28 +58,41 @@ Post: Send data for session validation and creation.
 > After the cookie was removed, the user was no longer logged in.
 
 2 - Log in again, confirming that the layout links change correctly. Then quit your browser and start it again to confirm that the layout links revert to the non-logged-in state. (If your browser has a “remember where I left off” feature that automatically restores the session, be sure to disable it in this step (Box 1.1).) 
->
+> I logged in normally, then closed the browser and when I rebooted I was no longer logged in.
 
 ## Section 8.2.4 - Testing layout changes
 1 - Delete the bang ! in the Session helper’s logged_in? method and confirm that the test in Listing 8.23 is red.
->
+> Bang deleted  
+`rails test`
+`Finished in 0.654865s, 32.0677 runs/s, 65.6624 assertions/s.`  
+`21 runs, 43 assertions, 1 failures, 0 errors, 0 skips`
 
 2 - Restore the ! to get back to green. 
->
+> Code restored, tests are GREEN.  
+`rails test`
+`Finished in 0.664934s, 31.5821 runs/s, 72.1876 assertions/s.`  
+`21 runs, 48 assertions, 0 failures, 0 errors, 0 skips`
 
 # Section 8.2.5 - Login upon signup
 1 - Is the test suite red or green if you comment out the log_in line in Listing 8.25?
->
+> RED  
+`rails test`  
+`Finished in 0.678955s, 30.9299 runs/s, 70.6969 assertions/s.`  
+`21 runs, 48 assertions, 1 failures, 0 errors, 0 skips`  
 
 2 - By using your text editor’s ability to comment out code, toggle back and forth between commenting out code in Listing 8.25 and confirm that the test suite toggles between red and green. (You will need to save the file between toggles.) 
->
+> GREEN  
+`rails test`  
+`Finished in 0.704779s, 29.7966 runs/s, 69.5254 assertions/s.`  
+`21 runs, 49 assertions, 0 failures, 0 errors, 0 skips`
+
 
 ## Section 8.3 Logging out
 1 - Confirm in a browser that the “Log out” link causes the correct changes in the site layout. What is the correspondence between these changes and the final three steps in Listing 8.31?
->
+> When I clicked logout, there is redirection to the root_url, without links for profile and logout.
 
 2 - By checking the site cookies, confirm that the session is correctly removed after logging out. 
->
+> After inspection, there is no more session.
 
 
 
