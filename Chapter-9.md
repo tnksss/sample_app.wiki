@@ -1,0 +1,44 @@
+# Chapter 9 - Advanced login
+## Section 9.1.1 - Remember token and digest
+1 - In the console, assign user to the first user in the database, and verify by calling it directly that the remember method works. How do remember_token and remember_digest compare?  
+>
+
+2 - In Listing 9.3, we defined the new token and digest class methods by explicitly prefixing them with User. This works fine and, because they are actually called using User.new_token and User.digest, it is probably the clearest way to define them. But there are two perhaps more idiomatically correct ways to define class methods, one slightly confusing and one extremely confusing. By running the test suite, verify that the implementations in Listing 9.4 (slightly confusing) and Listing 9.5 (extremely confusing) are correct. (Note that, in the context of Listing 9.4 and Listing 9.5, self is the User class, whereas the other uses of self in the User model refer to a user object instance. This is part of what makes them confusing.)  
+>
+
+## Section 9.1.2 - Login with remembering
+1 - By finding the cookie in your local browser, verify that a remember token and encrypted user id are present after logging in.  
+>
+
+2 - At the console, verify directly that the authenticated? method defined in Listing 9.6 works correctly.   
+>
+
+## Section 9.1.3 - Forgetting users
+1 - After logging out, verify that the corresponding cookies have been removed from your browser.   
+>
+
+## Section 9.1.4 - Two subtle bugs
+1 - Comment out the fix in Listing 9.16 and then verify that the first subtle bug is present by opening two logged-in tabs, logging out in one, and then clicking “Log out” link in the other.  
+>
+
+2 - Comment out the fix in Listing 9.19 and verify that the second subtle bug is present by logging out in one browser and closing and opening the second browser.  
+>
+
+3 - Uncomment the fixes and confirm that the test suite goes from red to green.   
+>
+
+## Section 9.2 - “Remember me” checkbox
+1 - By inspecting your browser’s cookies directly, verify that the “remember me” checkbox is having its intended effect.  
+>
+
+2 - At the console, invent examples showing both possible behaviors of the ternary operator (Box 9.2).   
+>
+
+## Section 9.3.1 - Testing the “remember me” box
+1 - As mentioned above, the application currently doesn’t have any way to access the virtual remember_token attribute in the integration test in Listing 9.25. It is possible, though, using a special test method called assigns. Inside a test, you can access instance variables defined in the controller by using assigns with the corresponding symbol. For example, if the create action defines an @user variable, we can access it in the test using assigns(:user). Right now, the Sessions controller create action defines a normal (non-instance) variable called user, but if we change it to an instance variable we can test that cookies correctly contains the user’s remember token. By filling in the missing elements in Listing 9.27 and Listing 9.28 (indicated with question marks ? and FILL_IN), complete this improved test of the “remember me” checkbox.   
+>
+
+## Section 9.3.2 - Testing the remember branch
+1 - Verify by removing the authenticated? expression in Listing 9.33 that the second test in Listing 9.31 fails, thereby confirming that it tests the right thing.  
+>
+
