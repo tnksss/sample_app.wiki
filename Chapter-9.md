@@ -24,13 +24,15 @@
 
 ## Section 9.1.4 - Two subtle bugs
 1 - Comment out the fix in Listing 9.16 and then verify that the first subtle bug is present by opening two logged-in tabs, logging out in one, and then clicking “Log out” link in the other.  
->
+> Can not log out.
 
 2 - Comment out the fix in Listing 9.19 and verify that the second subtle bug is present by logging out in one browser and closing and opening the second browser.  
->
+> After log out in first browser, close and then open another browser, the error "BCrypt :: Errors :: InvalidHash in StaticPages # home" appears.
 
 3 - Uncomment the fixes and confirm that the test suite goes from red to green.   
->
+> GREEN  
+`Finished in 0.691723s, 33.2503 runs/s, 89.6313 assertions/s.`  
+`23 runs, 62 assertions, 0 failures, 0 errors, 0 skips`  
 
 ## Section 9.2 - “Remember me” checkbox
 1 - By inspecting your browser’s cookies directly, verify that the “remember me” checkbox is having its intended effect.  
