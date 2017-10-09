@@ -16,7 +16,7 @@
 > ![](https://image.ibb.co/kQdMab/Captura_de_tela_de_2017_10_08_20_53_37.png)
 
 2 - At the console, verify directly that the authenticated? method defined in Listing 9.6 works correctly.   
->
+> ![](https://image.ibb.co/nJDjTw/Captura_de_tela_de_2017_10_08_21_54_05.png)
 
 ## Section 9.1.3 - Forgetting users
 1 - After logging out, verify that the corresponding cookies have been removed from your browser.   
