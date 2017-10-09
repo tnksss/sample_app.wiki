@@ -1,14 +1,19 @@
 # Chapter 9 - Advanced login
 ## Section 9.1.1 - Remember token and digest
 1 - In the console, assign user to the first user in the database, and verify by calling it directly that the remember method works. How do remember_token and remember_digest compare?  
->
+> `>> @user.remember`  
+   `(0.1ms)  begin transaction`  
+  `SQL (0.3ms)  UPDATE "users" SET "updated_at" = ?, "remember_digest" = ? WHERE "users"."id" = ?  [["updated_at", "2017-10-08 22:53:44.492916"], ["remember_digest", "a0KBITHN94HP47q70wPSMI./YCEfbfyGkIbEq5nugH335607jM2GFC"], ["id", 1]]`  
+   `(91.7ms)  commit transaction`  
+`=> true`  
+> The remember_token attribute is encrypted by the digest method and updated as remember_digest.
 
 2 - In Listing 9.3, we defined the new token and digest class methods by explicitly prefixing them with User. This works fine and, because they are actually called using User.new_token and User.digest, it is probably the clearest way to define them. But there are two perhaps more idiomatically correct ways to define class methods, one slightly confusing and one extremely confusing. By running the test suite, verify that the implementations in Listing 9.4 (slightly confusing) and Listing 9.5 (extremely confusing) are correct. (Note that, in the context of Listing 9.4 and Listing 9.5, self is the User class, whereas the other uses of self in the User model refer to a user object instance. This is part of what makes them confusing.)  
->
+> Both lists works and testing green. 
 
 ## Section 9.1.2 - Login with remembering
 1 - By finding the cookie in your local browser, verify that a remember token and encrypted user id are present after logging in.  
->
+> ![](https://image.ibb.co/kQdMab/Captura_de_tela_de_2017_10_08_20_53_37.png)
 
 2 - At the console, verify directly that the authenticated? method defined in Listing 9.6 works correctly.   
 >
