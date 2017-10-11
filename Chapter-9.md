@@ -44,9 +44,19 @@
 
 ## Section 9.3.1 - Testing the “remember me” box
 1 - As mentioned above, the application currently doesn’t have any way to access the virtual remember_token attribute in the integration test in Listing 9.25. It is possible, though, using a special test method called assigns. Inside a test, you can access instance variables defined in the controller by using assigns with the corresponding symbol. For example, if the create action defines an @user variable, we can access it in the test using assigns(:user). Right now, the Sessions controller create action defines a normal (non-instance) variable called user, but if we change it to an instance variable we can test that cookies correctly contains the user’s remember token. By filling in the missing elements in Listing 9.27 and Listing 9.28 (indicated with question marks ? and FILL_IN), complete this improved test of the “remember me” checkbox.   
->
+> change `user` to `@user`
+
+> `assert_equal assigns[:user].remember_token, cookies['remember_token']`
 
 ## Section 9.3.2 - Testing the remember branch
 1 - Verify by removing the authenticated? expression in Listing 9.33 that the second test in Listing 9.31 fails, thereby confirming that it tests the right thing.  
->
+> `bin/rails test test/helpers/sessions_helper_test.rb:15`  
+`..............`  
+`Finished in 0.700205s, 38.5601 runs/s, 97.1144 assertions/s.`  
+`27 runs, 68 assertions, 1 failures, 0 errors, 0 skips`  
+
+> `Finished in 0.696363s, 38.7729 runs/s, 97.6502 assertions/s.`  
+`27 runs, 68 assertions, 0 failures, 0 errors, 0 skips`
+
+
 
