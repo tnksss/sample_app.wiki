@@ -20,7 +20,7 @@
 
 ## Section 9.1.3 - Forgetting users
 1 - After logging out, verify that the corresponding cookies have been removed from your browser.   
->
+> Cookies are no longer present.
 
 ## Section 9.1.4 - Two subtle bugs
 1 - Comment out the fix in Listing 9.16 and then verify that the first subtle bug is present by opening two logged-in tabs, logging out in one, and then clicking “Log out” link in the other.  
@@ -36,7 +36,7 @@
 
 ## Section 9.2 - “Remember me” checkbox
 1 - By inspecting your browser’s cookies directly, verify that the “remember me” checkbox is having its intended effect.  
->
+> When the checkbox is checked, i can view the cookie.
 
 2 - At the console, invent examples showing both possible behaviors of the ternary operator (Box 9.2).   
 > `>> a = true  ? 'a' : 'b' #=> "a"`  
