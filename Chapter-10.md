@@ -1,36 +1,36 @@
 # Updating, showing, and deleting users
 ## Section 10.1.1 - Edit form
 1 - As noted above, there’s a minor security issue associated with using target="_blank" to open URLs, which is that the target site gains control of what’s known as the “window object” associated with the HTML document. The result is that the target site could potentially introduce malicious content, such as a phishing page. This is extremely unlikely to happen when linking to a reputable site like Gravatar, but it turns out that we can eliminate the risk entirely by setting the rel attribute (“relationship”) to "noopener" in the origin link. Add this attribute to the Gravatar edit link in Listing 10.2.
->
+> `<a href="http://gravatar.com/emails" target="_blank" rel="noopener">change</a>`
 
 2 - Remove the duplicated form code by refactoring the new.html.erb and edit.html.erb views to use the partial in Listing 10.5, as shown in Listing 10.6 and Listing 10.7. Note the use of the provide method, which we used before in Section 3.4.3 to eliminate duplication in the layout.3 (If you solved the exercise corresponding to Listing 7.27, this exercise won’t work exactly as written, and you’ll have to apply your technical sophistication to resolve the discrepancy. My suggestion is to use the variable-passing technique shown in Listing 10.5 to pass the needed URL from Listing 10.6 and Listing 10.7 to the form in Listing 10.5.) 
->
+> Duplication was removed through the partials.
 
 ## Section 10.1.2 - Unsuccessful edits
 1 - Confirm by submitting various invalid combinations of username, email, and password that the edit form won’t accept invalid submissions. 
->
+> ![](https://image.ibb.co/nbDtbG/Captura_de_tela_de_2017_10_13_20_46_36.png)
 
 ## Section 10.1.3 - Testing unsuccessful edits
 1 - Add a line in Listing 10.9 to test for the correct number of error messages. Hint: Use an assert_select (Table 5.2) that tests for a div with class alert containing the text “The form contains 4 errors.” 
->
+> `assert_select "div.alert.alert-danger", "The form contains 4 errors."`
 
 ## Section 10.1.4 - Successful edits (with TDD)
 1 - Double-check that you can now make edits by making a few changes on the development version of the application.
->
+> https://image.ibb.co/fDfybG/Captura_de_tela_de_2017_10_13_21_23_19.png
 
 2 - What happens when you change the email address to one without an associated Gravatar? 
->
+> An default image from gravatar appears.
 
 ## Section 10.2.1 - Requiring logged-in users
 1 - As noted above, by default before filters apply to every action in a controller, which in our cases is an error (requiring, e.g., that users log in to hit the signup page, which is absurd). By commenting out the only: hash in Listing 10.15, confirm that the test suite catches this error. 
->
+> ![](https://image.ibb.co/c7Avqb/Captura_de_tela_de_2017_10_13_21_50_53.png)
 
 ## Section 10.2.2 Requiring the right user
 1 - Why is it important to protect both the edit and update actions?
->
+> To prevent users from changing information from other users.
 
 2 - Which action could you more easily test in a browser? 
->
+> Edit, change ids in url.
 
 ## Section 10.2.3 - Friendly forwarding
 1 - Write a test to make sure that friendly forwarding only forwards to the given URL the first time. On subsequent login attempts, the forwarding URL should revert to the default (i.e., the profile page). Hint: Add to the test in Listing 10.29 by checking for the right value of session[:forwarding_url].
