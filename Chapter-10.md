@@ -16,7 +16,7 @@
 
 ## Section 10.1.4 - Successful edits (with TDD)
 1 - Double-check that you can now make edits by making a few changes on the development version of the application.
-> https://image.ibb.co/fDfybG/Captura_de_tela_de_2017_10_13_21_23_19.png
+> ![](https://image.ibb.co/fDfybG/Captura_de_tela_de_2017_10_13_21_23_19.png)
 
 2 - What happens when you change the email address to one without an associated Gravatar? 
 > An default image from gravatar appears.
