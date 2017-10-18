@@ -84,14 +84,17 @@
 
 ## Section 10.3.2 - Sample users
 1 - Verify that trying to visit the edit page of another user results in a redirect as required by Section 10.2.2. 
->
+> I was redirected to the root
 
 ## Section 10.3.3 - Pagination
 1 - Confirm at the console that setting the page to nil pulls out the first page of users.
->
+> ![](https://image.ibb.co/kCW6i6/Captura_de_tela_de_2017_10_17_23_48_25.png)
 
 2 - What is the Ruby class of the pagination object? How does it compare to the class of User.all? 
->
+> `>> User.paginate(page:1).class`  
+`=> User::ActiveRecord_Relation`  
+`>> User.all.class`  
+`=> User::ActiveRecord_Relation`  
 
 ## Section 10.3.4 = Users index test
 1 - By commenting out the pagination links in Listing 10.45, confirm that the test in Listing 10.48 goes red.
