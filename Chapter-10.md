@@ -34,14 +34,53 @@
 
 ## Section 10.2.3 - Friendly forwarding
 1 - Write a test to make sure that friendly forwarding only forwards to the given URL the first time. On subsequent login attempts, the forwarding URL should revert to the default (i.e., the profile page). Hint: Add to the test in Listing 10.29 by checking for the right value of session[:forwarding_url].
-> 
+> `assert_nil session[:forwarding_url]`  
+`log_in_as(@user)`  
+`assert_redirected_to user_url(@user)`  
 
 2 - Put a debugger (Section 7.1.3) in the Sessions controller’s new action, then log out and try to visit /users/1/edit. Confirm in the debugger that the value of session[:forwarding_url] is correct. What is the value of request.get? for the new action? (Sometimes the terminal can freeze up or act strangely when you’re using the debugger; use your technical sophistication (Box 1.1) to resolve any issues.) 
->
+> ![](https://image.ibb.co/eoVowR/Captura_de_tela_de_2017_10_17_22_51_23.png)
 
 ## Section 10.3.1 - Users index
 1 - We’ve now filled in all the links in the site layout. Write an integration test for all the layout links, including the proper behavior for logged-in and non-logged-in users. Hint: Use the log_in_as helper and add to the steps shown in Listing 5.32.
->
+> `require 'test_helper'`  
+  
+`class SiteLayoutTest < ActionDispatch::IntegrationTest`  
+    `def setup`  
+        `@user = users(:michael)`  
+    `end`  
+  
+  `test "layout links non-loggen-in" do`  
+    `get root_path`  
+    `assert_template 'static_pages/home'`  
+    `assert_select "a[href=?]", root_path, count: 2`  
+    `assert_select "a[href=?]", help_path`  
+    `assert_select "a[href=?]", about_path`  
+    `assert_select "a[href=?]", contact_path`  
+    `assert_select "a[href=?]", signup_path`  
+    `assert_select "a[href=?]", login_path`  
+  
+    `get contact_path`  
+    `assert_select "title", full_title("Contact")`  
+  
+    `get signup_path`  
+    `assert_select "title", full_title("Sign up")`  
+  `end`  
+  
+    `test "layout links logged-in" do`  
+  
+    `log_in_as(@user)`  
+  
+    `assert_select "a[href=?]", users_path`  
+    `assert_select "a[href=?]", logout_path`  
+    `assert_select "a[href=?]", user_path(@user)`  
+    `assert_select "a[href=?]", edit_user_path(@user)`  
+    `assert_select "a[href=?]", "#"`  
+    `assert_select "a[href=?]", "http://www.railstutorial.org"`  
+    `assert_select "a[href=?]", signup_path`  
+
+  `end`  
+`end`  
 
 ## Section 10.3.2 - Sample users
 1 - Verify that trying to visit the edit page of another user results in a redirect as required by Section 10.2.2. 
