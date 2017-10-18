@@ -113,13 +113,27 @@
 
 ## Section 10.4.1 - Administrative users
 1 - By issuing a PATCH request directly to the user path as shown in Listing 10.56, verify that the admin attribute isn’t editable through the web. To be sure your test is covering the right thing, your first step should be to add admin to the list of permitted parameters in user_params so that the initial test is red. 
->
+> `def user_params`  
+      `params.require(:user).permit(:name, :email, :password, :admin,`  
+                                   `:password_confirmation)`  
+    `end`  
+
+> ![](https://image.ibb.co/gcb3wR/Captura_de_tela_de_2017_10_18_00_23_54.png)
+
+with assert @other_user.reload.admin?  
+> `Failure:`  
+`UsersControllerTest#test_should_not_allow_the_admin_attribute_to_be_edited_via_the_web [/home/tnks/workspace/sample_app/test/controllers/users_controller_test.rb:39]:`  
+`Expected false to be truthy.`  
 
 ## Section 10.4.2 - The destroy action
 1 - As the admin user, destroy a few sample users through the web interface. What are the corresponding entries in the server log? 
->
+> ![](https://image.ibb.co/mz8xqm/Captura_de_tela_de_2017_10_18_00_39_54.png)
 
 ## Section 10.4.3 - User destroy tests
 1 - By commenting out the admin user before filter in Listing 10.59, confirm that the tests go red. 
->
+> RED  
+`Failure:`
+`UsersControllerTest#test_should_redirect_destroy_when_logged_in_as_a_non-admin [/home/tnks/workspace/sample_app/test/controllers/users_controller_test.rb:50]:`
+`"User.count" didn't change by 0.`
+
 
