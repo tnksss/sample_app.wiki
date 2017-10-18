@@ -103,11 +103,13 @@
 `SyntaxError: /home/tnks/workspace/sample_app/app/views/users/index.html.erb:6: syntax error`  
 
 2 - Confirm that commenting out only one of the calls to will_paginate leaves the tests green. How would you test for the presence of both sets of will_paginate links? Hint: Use a count from Table 5.2. 
-> 
+> The tests are green with only 1 will_paginates.  
+`assert_select "div.pagination", count:2`
 
 ## Section 10.3.5 - Partial refactoring
 1 - Comment out the render line in Listing 10.52 and confirm that the resulting tests are red. 
->
+> `Failure:`  
+`UsersIndexTest#test_index_including_pagination [/home/tnks/workspace/sample_app/test/integration/users_index_test.rb:15]:`
 
 ## Section 10.4.1 - Administrative users
 1 - By issuing a PATCH request directly to the user path as shown in Listing 10.56, verify that the admin attribute isn’t editable through the web. To be sure your test is covering the right thing, your first step should be to add admin to the list of permitted parameters in user_params so that the initial test is red. 
