@@ -98,7 +98,9 @@
 
 ## Section 10.3.4 = Users index test
 1 - By commenting out the pagination links in Listing 10.45, confirm that the test in Listing 10.48 goes red.
->
+> `Error:`  
+`UsersIndexTest#test_index_including_pagination:`  
+`SyntaxError: /home/tnks/workspace/sample_app/app/views/users/index.html.erb:6: syntax error`  
 
 2 - Confirm that commenting out only one of the calls to will_paginate leaves the tests green. How would you test for the presence of both sets of will_paginate links? Hint: Use a count from Table 5.2. 
 > 
