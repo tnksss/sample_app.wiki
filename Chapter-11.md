@@ -8,7 +8,7 @@
 
 ## Section 11.1.2 - Account activation data model
 1 - Verify that the test suite is still green after the changes made in this section.
-> THe tests still GREEN
+> The tests still GREEN
 
 2 - By instantiating a User object in the console, confirm that calling the create_activation_digest method raises a NoMethodError due to its being a private method. What is the value of the user’s activation digest?
 > `>> @user = User.first`  
@@ -32,31 +32,72 @@
 
 ## Section 11.2.3 - Email tests
 1 - Verify that the full test suite is still green.
->
+> `Finished in 4.236729s, 9.2052 runs/s, 31.6282 assertions/s.`  
+`39 runs, 134 assertions, 0 failures, 0 errors, 0 skips`
 
 2 - Confirm that the test goes red if you remove the call to CGI.escape in Listing 11.20. 
->
+> RED
 
 ## Section 11.2.4 - Updating the Users create action
 1 - Sign up as a new user and verify that you’re properly redirected. What is the content of the generated email in the server log? What is the value of the activation token?
->
+> ![](https://image.ibb.co/b3DZBR/Captura_de_tela_de_2017_10_24_21_25_53.png)
+
+> `<!DOCTYPE html>`  
+`<html>`  
+  `<head>`  
+    `<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />`  
+    `<style>`  
+      `/* Email styles need to be inline */`  
+    `</style>`  
+  `</head>`  
+  `<body>`  
+    `<h1>Sample App</h1>`  
+    `<p>Hi Lara Sophie,</p>`  
+    `<p>`  
+    `Welcome to the Sample App! Click on the link below to activate your account:`  
+    `</p>`  
+`<a href="http://localhost:3000/account_activations/ZBnimj_YEnESbKzBWxFSAQ/edit?email=lara%40sophie.com">Activate</a>`  
+  `</body>`  
+`</html>`  
+
+> `>> @user = User.last.activation_digest`
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT ?  [["LIMIT", 1]]`
+`=> "a0$W5LoNAqxdRorMVWxrmLl8OIZgluf5XapyPVE4NqN0n/twRNhbCuw."`
+
 
 2 - Verify at the console that the new user has been created but that it is not yet activated. 
->
+> `>> @user = User.last.activated?`
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT ?  [["LIMIT", 1]]`
+`=> false`
 
 ## Section 11.3.1 - Generalizing the authenticated? method
 1 - Create and remember new user at the console. What are the user’s remember and activation tokens? What are the corresponding digests?
->
+> `@user.remember_token`  
+`=> "9zdk5zuecr-3JIbrJaROjA"`  
+`>> @user.activation_token`  
+`=> "_FiPClaazUasqKU8j6VynA"`  
+`>> @user.remember_digest`  
+`=> "a0$LtVFFtSRDRuf6loZoNkdR.i9HwEvvmgqpAtSsLsp/cUlGwDJ/Jsny"`  
+`>> @user.activation_digest`  
+`=> "a0$BR/PyjA.lrT4Io3AjyjBnOqRktAIDWd9fuL50lC53ssPN1zhDal8q"`  
+
 
 2 - Using the generalized authenticated? method from Listing 11.26, verify that the user is authenticated according to both the remember token and the activation token. 
->
+> `>> @user.authenticated?(:remember, @user.remember_token)`  
+`=> true`  
+`>> @user.authenticated?(:activation, @user.activation_token)`  
+`=> true`  
 
 ## Section 11.3.2 - Activation edit action
 1 - Paste in the URL from the email generated in Section 11.2.4. What is the activation token?
->
+>   `Parameters: {"email"=>"lara@sophie.com", "id"=>"ZBnimj_YEnESbKzBWxFSAQ"}`
 
 2 - Verify at the console that the User is authenticated according to the activation token in the URL from the previous exercise. Is the user now activated? 
->
+> `#<User id: 101, name: "Lara Sophie", email: "lara@sophie.com", created_at: "2017-10-24 23:09:44", updated_at: "2017-10-24 23:55:55", password_digest: "a0$IYYKGXWay4QNkjBDrzLm..f7VtREBsgYAQzw2VTwKWy...", remember_digest: nil, admin: false, activation_digest: "a0$W5LoNAqxdRorMVWxrmLl8OIZgluf5XapyPVE4NqN0n/...", activated: true, activated_at: "2017-10-24 23:55:55">`  
+`>> user.authenticated?(:activation, "ZBnimj_YEnESbKzBWxFSAQ")`  
+`=> true`  
+`>> user.activated?`  
+`=> true`  
 
 ## Section 11.3.3 - Activation test and refactoring
 1 - In Listing 11.35, the activate method makes two calls to the update_attribute, each of which requires a separate database transaction. By filling in the template shown in Listing 11.39, replace the two update_attribute calls with a single call to update_columns, which hits the database only once. After making the changes, verify that the test suite is still green.
