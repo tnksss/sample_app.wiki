@@ -101,18 +101,55 @@
 
 ## Section 11.3.3 - Activation test and refactoring
 1 - In Listing 11.35, the activate method makes two calls to the update_attribute, each of which requires a separate database transaction. By filling in the template shown in Listing 11.39, replace the two update_attribute calls with a single call to update_columns, which hits the database only once. After making the changes, verify that the test suite is still green.
->
+> `update_columns(activated: true, activated_at: Time.zone.now)`
+
+> `Finished in 1.466556s, 26.5929 runs/s, 95.4617 assertions/s.`
+`39 runs, 140 assertions, 0 failures, 0 errors, 0 skips`
 
 2 - Right now all users are displayed on the user index page at /users and are visible via the URL /users/:id, but it makes sense to show users only if they are activated. Arrange for this behavior by filling in the template shown in Listing 11.40.9 (This uses the Active Record where method, which we’ll learn more about in Section 13.3.3.)
->
+> `@users = User.where(activated: true).paginate(page: params[:page])`
+
+> `redirect_to root_url and return unless @user.activated?`
 
 3 - To test the code in the previous exercise, write integration tests for both /users and /users/:id. 
->
+> `test "should only show profiles of activated users" do`  
+    `log_in_as(@admin)`  
+    `get users_path`  
+    `assert_template 'users/index'`  
+    `assert_select 'div.pagination'`  
+    `User.paginate(page: 1).each do |user|`  
+      `if user.activated?`  
+        `assert_select 'a[href=?]', user_path(user), text: user.name`  
+        `unless user == @admin`  
+          `assert_select 'a[href=?]', user_path(user), text: 'delete'`  
+        `end`  
+      `else`  
+        `assert_select 'a[href=?]', user_path(user), false`  
+      `end`  
+    `end`  
+  `end`  
+
+> `def setup`  
+	    `@user             = users(:archer)`  
+	    `@unactivated_user = users(:lana)`  
+    `end`  
+    `test "Should not show unactivated user" do`  
+    	`log_in_as (@user)`  
+    	`get user_path(@unactivated_user)`  
+    	`assert_redirected_to root_url`  
+	`end`  
+
+> `Finished in 1.503928s, 27.2619 runs/s, 114.3672 assertions/s.`  
+`41 runs, 172 assertions, 0 failures, 0 errors, 0 skips`
+
 
 ## Section 11.4 - Email in production
 1 - Sign up for a new account in production. Did you get the email?
->
+> ![](https://image.ibb.co/hBwnWR/Captura_de_tela_de_2017_10_24_23_27_43.png)
+
+>![](https://image.ibb.co/gdZ7WR/Captura_de_tela_de_2017_10_24_23_29_19.png)
 
 2 - Click on the link in the activation email to confirm that it works. What is the corresponding entry in the server log? Hint: Run heroku logs at the command line. 
->
+> ![](https://image.ibb.co/ip3qkm/Captura_de_tela_de_2017_10_24_23_32_28.png)
 
+>![](https://image.ibb.co/i8asy6/Captura_de_tela_de_2017_10_24_23_37_46.png)
