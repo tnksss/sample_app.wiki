@@ -4,7 +4,7 @@
 > ![](https://image.ibb.co/ix9B5m/Captura_de_tela_de_2017_10_22_14_19_06.png)
 
 2 - Why does Table 11.2 list the _url form of the named route instead of the _path form? Hint: We’re going to use it in an email.
->
+> This is the relative path when using _path and absolute path when using _url
 
 ## Section 11.1.2 - Account activation data model
 1 - Verify that the test suite is still green after the changes made in this section.
@@ -29,6 +29,7 @@
 
 ## Section 11.2.2 - Email previews
 1 - Preview the email templates in your browser. What do the Date fields read for your previews? 
+The date is fetched by the current date.
 
 ## Section 11.2.3 - Email tests
 1 - Verify that the full test suite is still green.
