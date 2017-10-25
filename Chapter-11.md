@@ -29,7 +29,7 @@
 
 ## Section 11.2.2 - Email previews
 1 - Preview the email templates in your browser. What do the Date fields read for your previews? 
-The date is fetched by the current date.
+> The date is fetched by the current date.
 
 ## Section 11.2.3 - Email tests
 1 - Verify that the full test suite is still green.
