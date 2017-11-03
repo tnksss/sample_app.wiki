@@ -69,23 +69,57 @@
 
 ## Section 13.1.4 - Micropost refinements
 1 - How does the value of Micropost.first.created_at compare to Micropost.last.created_at?
->
+> `>> Micropost.first.created_at == Micropost.last.created_at`  
+  `Micropost Load (0.4ms)  SELECT  "microposts".* FROM "microposts" ORDER BY "microposts"."created_at" DESC LIMIT ?  [["LIMIT", 1]]`  
+  `Micropost Load (0.8ms)  SELECT  "microposts".* FROM "microposts" ORDER BY "microposts"."created_at" ASC LIMIT ?  [["LIMIT", 1]]`  
+`=> false`  
 
 2 - What are the SQL queries for Micropost.first and Micropost.last? Hint: They are printed out by the console.
->
+> From first, `DESC`, from last, `ASC`
 
 3 - Let user be the first user in the database. What is the id of its first micropost? Destroy the first user in the database using the destroy method, then confirm using Micropost.find that the user’s first micropost was also destroyed. 
->
+> id: 1
+> `>> user.microposts`  
+  `Micropost Load (0.2ms)  SELECT  "microposts".* FROM "microposts" WHERE "microposts"."user_id" = ? ORDER BY "microposts"."created_at" DESC LIMIT ?  [["user_id", 1], ["LIMIT", 11]]`  
+`=> #<ActiveRecord::Associations::CollectionProxy [#<Micropost id: 4, content: "Lorem ipsum", user_id: 1, created_at: "2017-11-03 19:24:13", updated_at: "2017-11-03 19:24:13">, #<Micropost id: 3, content: "Lorem ipsum", user_id: 1, created_at: "2017-11-03 19:20:29", updated_at: "2017-11-03 19:20:29">, #<Micropost id: 2, content: "Lorem ipsum", user_id: 1, created_at: "2017-11-03 19:16:26", updated_at: "2017-11-03 19:16:26">, #<Micropost id: 1, content: "Lorem ipsum", user_id: 1, created_at: "2017-11-03 16:58:16", updated_at: "2017-11-03 16:58:16">]>`  
+
+> `>> user.destroy`   
+   `(0.1ms)  begin transaction`  
+  `Micropost Load (0.3ms)  SELECT "microposts".* FROM "microposts" WHERE "microposts"."user_id" = ? ORDER BY "microposts"."created_at" DESC  [["user_id", 1]]`  
+  `SQL (2.2ms)  DELETE FROM "microposts" WHERE "microposts"."id" = ?  [["id", 4]]`  
+  `SQL (0.2ms)  DELETE FROM "microposts" WHERE "microposts"."id" = ?  [["id", 3]]`  
+  `SQL (0.2ms)  DELETE FROM "microposts" WHERE "microposts"."id" = ?  [["id", 2]]`  
+  `SQL (0.1ms)  DELETE FROM "microposts" WHERE "microposts"."id" = ?  [["id", 1]]`  
+  `SQL (0.2ms)  DELETE FROM "users" WHERE "users"."id" = ?  [["id", 1]]`  
+   `(88.6ms)  commit transaction`  
+`=> #<User id: 1, name: "Example User", email: "example@railstutorial.org", created_at: "2017-10-22 20:20:16", updated_at: "2017-10-31 01:20:18", password_digest: "a0LsDaCHfEvfi4YrOkdLfmOrHQ8HEol28US9903uiRjt...", remember_digest: nil, admin: true, activation_digest: "a0$OEuE4oM7bRObG8Bl/IOoDOAoJkonld6vFKsDWKBaxO3...", activated: true, activated_at: "2017-10-22 20:20:15", reset_digest: "a0$PfMxymYe4cEHrayFpYk3teamuoJ75pA518XLDk.Fjug...", reset_sent_at: "2017-10-31 00:20:00">`  
+ 
+
+> `>> User.first.microposts.find(1)`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+  `Micropost Load (0.2ms)  SELECT  "microposts".* FROM "microposts" WHERE "microposts"."user_id" = ? AND "microposts"."id" = ? ORDER BY "microposts"."created_at" DESC LIMIT ?  [["user_id", 2], ["id", 1], ["LIMIT", 1]]` 
+   
+> `ActiveRecord::RecordNotFound: Couldn't find Micropost with 'id'=1 [WHERE "microposts"."user_id" = ?]`  
+
 
 ## Section 13.2.1 - Rendering microposts
 1 - As mentioned briefly in Section 7.3.3, helper methods like time_ago_in_words are available in the Rails console via the helper object. Using helper, apply time_ago_in_words to 3.weeks.ago and 6.months.ago.
->
+> `>> helper.time_ago_in_words(3.weeks.ago)`  
+`=> "21 days"`  
+`>> helper.time_ago_in_words(6.months.ago)`  
+`=> "6 months"`  
 
 2 - What is the result of helper.time_ago_in_words(1.year.ago)?
->
+> `>> helper.time_ago_in_words(1.year.ago)`  
+`=> "about 1 year"`  
 
 3 - What is the Ruby class for a page of microposts? Hint: Use the code in Listing 13.23 as your model, and call the class method on paginate with the argument page: nil. 
->
+> `>> @user = User.first`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+`=> #<User id: 1, name: "Example User", email: "example@railstutorial.org", created_at: "2017-11-03 20:58:07", updated_at: "2017-11-03 20:58:07", password_digest: "a0$P2QO2W.tGuwDUifTkGJxqOxGGMQRLP0rGgaDU6XECaH...", remember_digest: nil, admin: true, activation_digest: "a02NaDl.LetbTED/nwC.1K.PaYrKsOOUWv6dg59e67HM...", activated: true, activated_at: "2017-11-03 20:58:07", reset_digest: nil, reset_sent_at: nil>`  
+`>> @microposts = @user.microposts.paginate(page: nil).class`  
+`=> Micropost::ActiveRecord_AssociationRelation`  
+
 
 ## Section 13.2.2 - Sample microposts
 1 - See if you can guess the result of running (1..10).to_a.take(6). Check at the console to see if your guess is right.
