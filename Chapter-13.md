@@ -1,20 +1,39 @@
 # Chapter 13 - User microposts
 ## Section 13.1.1 - The basic model
 1 - Using Micropost.new in the console, instantiate a new Micropost object called micropost with content “Lorem ipsum” and user id equal to the id of the first user in the database. What are the values of the magic columns created_at and updated_at?
->
+> `>> micropost = Micropost.new({:user_id => User.first.id, :content => "Lorem ipsum"})`  
+  `User Load (0.1ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+`=> #<Micropost id: nil, content: "Lorem ipsum", user_id: 1, created_at: nil, updated_at: nil>`  
 
 2 - What is micropost.user for the micropost in the previous exercise? What about micropost.user.name?
->
+> `>> micropost.user.name`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]`  
+`=> "Example User"`  
 
 3 - Save the micropost to the database. What are the values of the magic columns now? 
->
+> `micropost.save`  
+   `(0.2ms)  begin transaction`  
+  `SQL (0.8ms)  INSERT INTO "microposts" ("content", "user_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["content", "Lorem ipsum"], ["user_id", 1], ["created_at", "2017-11-03 16:58:16.062703"], ["updated_at", "2017-11-03 16:58:16.062703"]]`  
+   `(125.2ms)  commit transaction`  
+`=> true`  
 
 ## Section 13.1.2 - Micropost validations
 1 - At the console, instantiate a micropost with no user id and blank content. Is it valid? What are the full error messages?
->
+> `>> micropost = Micropost.new`  
+`=> #<Micropost id: nil, content: nil, user_id: nil, created_at: nil, updated_at: nil>`  
+`>> micropost.valid?`  
+`=> false`  
+`micropost.errors.full_messages`
+`=> ["User must exist", "User can't be blank", "Content can't be blank"]`
+
 
 2 - At the console, instantiate a second micropost with no user id and content that’s too long. Is it valid? What are the full error messages? 
->
+> `second_micropost = Micropost.new({:content => "Maecenas ipsum velit, consectetuer eu, lobortis ut, dictum at, dui. In rutrum. Sed ac dolor sit amet purus malesuada congue. In laoreet, magna"})`  
+`=> #<Micropost id: nil, content: "Maecenas ipsum velit, consectetuer eu, lobortis ut...", user_id: nil, created_at: nil, updated_at: nil>`  
+`>> second_micropost.valid?`  
+`=> false`  
+`>> second_micropost.errors.full_messages`  
+`=> ["User must exist", "User can't be blank", "Content is too long (maximum is 140 characters)"]`  
 
 ## Section 13.1.3 - User/Micropost associations
 1 - Set user to the first user in the database. What happens when you execute the command micropost = user.microposts.create(content: "Lorem ipsum")?
