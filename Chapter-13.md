@@ -123,13 +123,25 @@
 
 ## Section 13.2.2 - Sample microposts
 1 - See if you can guess the result of running (1..10).to_a.take(6). Check at the console to see if your guess is right.
->
+> Best Guess!
+
+> `>> (1..10).to_a.take(6)`  
+`=> [1, 2, 3, 4, 5, 6]`
 
 2 - Is the to_a method in the previous exercise necessary?
->
+> Unnecessary  
+`>> (1..6).take(6)`  
+`=> [1, 2, 3, 4, 5, 6]`
 
 3 - Faker has a huge number of occasionally amusing applications. By consulting the Faker documentation, learn how to print out a fake university name, a fake phone number, a fake Hipster Ipsum sentence, and a fake Chuck Norris fact. 
->
+> `>> Faker::University.name`  
+`=> "The O'Conner University"`  
+`>> Faker::PhoneNumber.phone_number`  
+`=> "1-276-579-4623"`  
+`>> Faker::Hipster.sentence(1)`  
+`=> "Selfies shabby chic."`  
+`>> Faker::ChuckNorris.fact`  
+`=> "Chuck Norris's beard can type 140 wpm."`  
 
 ## Section 13.2.3 - Profile micropost tests
 1 - Comment out the application code needed to change the two ’h1’ lines in Listing 13.28 from green to red.
