@@ -145,10 +145,16 @@
 
 ## Section 13.2.3 - Profile micropost tests
 1 - Comment out the application code needed to change the two ’h1’ lines in Listing 13.28 from green to red.
->
+> `<!--  <%= gravatar_for @user %>`  
+        `<%= @user.name %> -->`  
+
+> `Failure:`  
+`UsersProfileTest#test_profile_display [/home/tnks/workspace/sample_app/test/integration/users_profile_test.rb:13]:`  
+`<Michael Example> expected but was <>.. `  
+`Expected 0 to be >= 1.`  
 
 2 - Update Listing 13.28 to test that will_paginate appears only once. Hint: Refer to Table 5.2. 
->
+> `assert_select 'div.pagination', count:1`
 
 ## Section 13.3.1 - Micropost access control
 1 - Why is it a bad idea to leave a copy of logged_in_user in the Users controller? 
