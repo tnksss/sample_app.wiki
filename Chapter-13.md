@@ -1,0 +1,121 @@
+# Chapter 13 - User microposts
+## Section 13.1.1 - The basic model
+1 - Using Micropost.new in the console, instantiate a new Micropost object called micropost with content “Lorem ipsum” and user id equal to the id of the first user in the database. What are the values of the magic columns created_at and updated_at?
+>
+
+2 - What is micropost.user for the micropost in the previous exercise? What about micropost.user.name?
+>
+
+3 - Save the micropost to the database. What are the values of the magic columns now? 
+>
+
+## Section 13.1.2 - Micropost validations
+1 - At the console, instantiate a micropost with no user id and blank content. Is it valid? What are the full error messages?
+>
+
+2 - At the console, instantiate a second micropost with no user id and content that’s too long. Is it valid? What are the full error messages? 
+>
+
+## Section 13.1.3 - User/Micropost associations
+1 - Set user to the first user in the database. What happens when you execute the command micropost = user.microposts.create(content: "Lorem ipsum")?
+>
+
+2 - The previous exercise should have created a micropost in the database. Confirm this by running user.microposts.find(micropost.id). What if you write micropost instead of micropost.id?
+>
+
+3 - What is the value of user == micropost.user? How about user.microposts.first == micropost? 
+>
+
+## Section 13.1.4 - Micropost refinements
+1 - How does the value of Micropost.first.created_at compare to Micropost.last.created_at?
+>
+
+2 - What are the SQL queries for Micropost.first and Micropost.last? Hint: They are printed out by the console.
+>
+
+3 - Let user be the first user in the database. What is the id of its first micropost? Destroy the first user in the database using the destroy method, then confirm using Micropost.find that the user’s first micropost was also destroyed. 
+>
+
+## Section 13.2.1 - Rendering microposts
+1 - As mentioned briefly in Section 7.3.3, helper methods like time_ago_in_words are available in the Rails console via the helper object. Using helper, apply time_ago_in_words to 3.weeks.ago and 6.months.ago.
+>
+
+2 - What is the result of helper.time_ago_in_words(1.year.ago)?
+>
+
+3 - What is the Ruby class for a page of microposts? Hint: Use the code in Listing 13.23 as your model, and call the class method on paginate with the argument page: nil. 
+>
+
+## Section 13.2.2 - Sample microposts
+1 - See if you can guess the result of running (1..10).to_a.take(6). Check at the console to see if your guess is right.
+>
+
+2 - Is the to_a method in the previous exercise necessary?
+>
+
+3 - Faker has a huge number of occasionally amusing applications. By consulting the Faker documentation, learn how to print out a fake university name, a fake phone number, a fake Hipster Ipsum sentence, and a fake Chuck Norris fact. 
+>
+
+## Section 13.2.3 - Profile micropost tests
+1 - Comment out the application code needed to change the two ’h1’ lines in Listing 13.28 from green to red.
+>
+
+2 - Update Listing 13.28 to test that will_paginate appears only once. Hint: Refer to Table 5.2. 
+>
+
+## Section 13.3.1 - Micropost access control
+1 - Why is it a bad idea to leave a copy of logged_in_user in the Users controller? 
+>
+
+## Section 13.3.2 - Creating microposts
+1 - Refactor the Home page to use separate partials for the two branches of the if-else statement. 
+>
+
+## Section 13.3.3 - A proto-feed
+1 - Use the newly created micropost UI to create the first real micropost. What are the contents of the INSERT command in the server log?
+>
+
+2 - In the console, set user to the first user in the database. Confirm that the values of by Micropost.where("user_id = ?", user.id), user.microposts, and user.feed are all the same. Hint: It’s probably easiest to compare directly using ==. 
+>
+
+## Section 13.3.4 - Destroying microposts
+1 - Create a new micropost and then delete it. What are the contents of the DELETE command in the server log?
+>
+
+2 - Confirm directly in the browser that the line redirect_to request.referrer || root_url can be replaced with the line redirect_back(fallback_location: root_url). (This method was added in Rails 5.) 
+>
+
+## Section 13.3.5 - Micropost tests
+1 - For each of the four scenarios indicated by comments in Listing 13.55 (starting with “Invalid submission”), comment out application code to get the corresponding test to red, then uncomment to get back to green.
+>
+
+2 - Add tests for the sidebar micropost count (including proper pluralization). Listing 13.57 will help get you started. 
+>
+
+## Section 13.4.1 - Basic image upload
+1 - Upload a micropost with attached image. Does the result look too big? (If so, don’t worry; we’ll fix it in Section 13.4.3).
+>
+
+2 - Following the template in Listing 13.63, write a test of the image uploader in Section 13.4. As preparation, you should add an image to the fixtures directory (using, e.g, cp app/assets/images/rails.png test/fixtures/). The additional assertions in Listing 13.63 check both for a file upload field on the Home page and for a valid image attribute on the micropost resulting from valid submission. Note the use of the special fixture_file_upload method for uploading files as fixtures inside tests.18 Hint: To check for a valid picture attribute, use the assigns method mentioned in Section 11.3.3 to access the micropost in the create action after valid submission. 
+>
+
+## Section 13.4.2 - Image validation
+1 - What happens if you try uploading an image bigger than 5 megabytes?
+>  
+
+2 - What happens if you try uploading a file with an invalid extension? 
+>
+
+## Section 13.4.3 - Image resizing
+1 - Upload a large image and confirm directly that the resizing is working. Does the resizing work even if the image isn’t square?
+>
+
+2 - If you completed the image upload test in Listing 13.63, at this point your test suite may be giving you a confusing error message. Fix this issue by configuring CarrierWave to skip image resizing in tests using the initializer file shown in Listing 13.68. 
+>
+
+## Section 13.4.4 - Image upload in production
+1 - Upload a large image and confirm directly that the resizing is working in production. Does the resizing work even if the image isn’t square? 
+>
+
+
+
