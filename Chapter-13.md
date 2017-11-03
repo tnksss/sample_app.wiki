@@ -37,13 +37,35 @@
 
 ## Section 13.1.3 - User/Micropost associations
 1 - Set user to the first user in the database. What happens when you execute the command micropost = user.microposts.create(content: "Lorem ipsum")?
->
+> The micropost is created on db.
+
+> `user = User.first`  
+  `User Load (0.1ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+`=> #<User id: 1, name: "Example User", email: "example@railstutorial.org", created_at: "2017-10-22 20:20:16", updated_at: "2017-10-31 01:20:18", password_digest: "a0LsDaCHfEvfi4YrOkdLfmOrHQ8HEol28US9903uiRjt...", remember_digest: nil, admin: true, activation_digest: "a0$OEuE4oM7bRObG8Bl/IOoDOAoJkonld6vFKsDWKBaxO3...", activated: true, activated_at: "2017-10-22 20:20:15", reset_digest: "a0$PfMxymYe4cEHrayFpYk3teamuoJ75pA518XLDk.Fjug...", reset_sent_at: "2017-10-31 00:20:00">`  
+`>> micropost = user.microposts.create(content: "Lorem ipsum")`  
+   `(0.1ms)  begin transaction`  
+  `SQL (1.1ms)  INSERT INTO "microposts" ("content", "user_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["content", "Lorem ipsum"], ["user_id", 1], ["created_at", "2017-11-03 19:24:13.483404"], ["updated_at", "2017-11-03 19:24:13.483404"]]`  
+   `(231.3ms)  commit transaction`  
+`=> #<Micropost id: 4, content: "Lorem ipsum", user_id: 1, created_at: "2017-11-03 19:24:13", updated_at: "2017-11-03 19:24:13">`  
 
 2 - The previous exercise should have created a micropost in the database. Confirm this by running user.microposts.find(micropost.id). What if you write micropost instead of micropost.id?
->
+> Returns the micropost.
+
+> `>> user.microposts.find(micropost.id)`  
+  `Micropost Load (0.3ms)  SELECT  "microposts".* FROM "microposts" WHERE "microposts"."user_id" = ? AND "microposts"."id" = ? LIMIT ?  [["user_id", 1], ["id", 4], ["LIMIT", 1]]`  
+`=> #<Micropost id: 4, content: "Lorem ipsum", user_id: 1, created_at: "2017-11-03 19:24:13", updated_at: "2017-11-03 19:24:13">`   
+
+> `>> user.microposts.find(micropost)`  
+`ArgumentError: You are passing an instance of ActiveRecord::Base to `find`. Please pass the id of the object by calling `.id`.`  
+	`from (irb):5`  
 
 3 - What is the value of user == micropost.user? How about user.microposts.first == micropost? 
->
+> `>> user == micropost.user`  
+`=> true`
+
+> `user.microposts.first == micropost`  
+  `Micropost Load (0.3ms)  SELECT  "microposts".* FROM "microposts" WHERE "microposts"."user_id" = ? ORDER BY "microposts"."id" ASC LIMIT ?  [["user_id", 1], ["LIMIT", 1]]`  
+`=> false`  
 
 ## Section 13.1.4 - Micropost refinements
 1 - How does the value of Micropost.first.created_at compare to Micropost.last.created_at?
