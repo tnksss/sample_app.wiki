@@ -229,21 +229,28 @@
 
 ## Section 13.4.2 - Image validation
 1 - What happens if you try uploading an image bigger than 5 megabytes?
->  
+> Client-side treated error first
+ ![](https://image.ibb.co/izrZ7b/Captura_de_tela_de_2017_11_04_14_53_14.png)
 
 2 - What happens if you try uploading a file with an invalid extension? 
->
+> Server-side treated error
+![](https://image.ibb.co/kWBvDG/Captura_de_tela_de_2017_11_04_14_57_47.png)
 
 ## Section 13.4.3 - Image resizing
 1 - Upload a large image and confirm directly that the resizing is working. Does the resizing work even if the image isn’t square?
->
+> The image is resized by the largest side and another follows the aspect ratio of the original image to 400px.
+ ![](https://image.ibb.co/n6fxtG/Captura_de_tela_de_2017_11_04_15_07_50.png)
+![](https://image.ibb.co/i05mnb/Captura_de_tela_de_2017_11_04_15_10_35.png)
 
 2 - If you completed the image upload test in Listing 13.63, at this point your test suite may be giving you a confusing error message. Fix this issue by configuring CarrierWave to skip image resizing in tests using the initializer file shown in Listing 13.68. 
->
+> `Finished in 2.305858s, 24.2860 runs/s, 129.2360 assertions/s.`
+`56 runs, 298 assertions, 0 failures, 0 errors, 0 skips`
 
 ## Section 13.4.4 - Image upload in production
 1 - Upload a large image and confirm directly that the resizing is working in production. Does the resizing work even if the image isn’t square? 
->
+> In production, work's like in development enviroment
+![](https://image.ibb.co/hcq0fw/Captura_de_tela_de_2017_11_04_16_27_28.png)
+
 
 
 
