@@ -184,24 +184,48 @@
 
 ## Section 13.3.4 - Destroying microposts
 1 - Create a new micropost and then delete it. What are the contents of the DELETE command in the server log?
->
+> `DELETE FROM "microposts" WHERE "microposts"."id" = ?  [["id", 295]]`
 
 2 - Confirm directly in the browser that the line redirect_to request.referrer || root_url can be replaced with the line redirect_back(fallback_location: root_url). (This method was added in Rails 5.) 
->
+> `redirect_back(fallback_location: root_url)`  
+    `# redirect_to request.referrer || root_url`  
+
+> It Work's
+![](https://image.ibb.co/cqvc8G/Captura_de_tela_de_2017_11_04_12_03_18.png)
 
 ## Section 13.3.5 - Micropost tests
 1 - For each of the four scenarios indicated by comments in Listing 13.55 (starting with “Invalid submission”), comment out application code to get the corresponding test to red, then uncomment to get back to green.
->
+> ![](https://image.ibb.co/cqkxaw/Captura_de_tela_de_2017_11_04_12_23_51.png)
+![](https://image.ibb.co/nFSeNb/Captura_de_tela_de_2017_11_04_12_47_26.png)
+![](https://image.ibb.co/cLd5TG/Captura_de_tela_de_2017_11_04_12_51_48.png)
+![](https://image.ibb.co/eWNFTG/Captura_de_tela_de_2017_11_04_12_55_15.png)
 
 2 - Add tests for the sidebar micropost count (including proper pluralization). Listing 13.57 will help get you started. 
->
+> `test "micropost sidebar count" do`  
+    `log_in_as(@user)`  
+    `get root_path`  
+    `assert_match "#{@user.microposts.count} microposts", response.body`  
+    `# User with zero microposts`  
+    `other_user = users(:malory)`  
+    `log_in_as(other_user)`  
+    `get root_path`  
+    `assert_match "0 microposts", response.body`  
+    `other_user.microposts.create!(content: "A micropost")`  
+    `get root_path`  
+    `assert_match "#{other_user.microposts.count} micropost", response.body`  
+  `end`  
 
 ## Section 13.4.1 - Basic image upload
 1 - Upload a micropost with attached image. Does the result look too big? (If so, don’t worry; we’ll fix it in Section 13.4.3).
->
+> ![](https://image.ibb.co/cCdfTG/Captura_de_tela_de_2017_11_04_13_49_02.png)
 
 2 - Following the template in Listing 13.63, write a test of the image uploader in Section 13.4. As preparation, you should add an image to the fixtures directory (using, e.g, cp app/assets/images/rails.png test/fixtures/). The additional assertions in Listing 13.63 check both for a file upload field on the Home page and for a valid image attribute on the micropost resulting from valid submission. Note the use of the special fixture_file_upload method for uploading files as fixtures inside tests.18 Hint: To check for a valid picture attribute, use the assigns method mentioned in Section 11.3.3 to access the micropost in the create action after valid submission. 
->
+> `assert_select 'input[type=file]'`  
+      `picture = fixture_file_upload('test/fixtures/rails.png', 'image/png')`  
+      `post microposts_path, params: { micropost: { content: content, picture: picture } }`  
+   `assert @user.microposts.first.picture?`  
+
+
 
 ## Section 13.4.2 - Image validation
 1 - What happens if you try uploading an image bigger than 5 megabytes?
