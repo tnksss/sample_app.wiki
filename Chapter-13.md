@@ -162,14 +162,25 @@
 
 ## Section 13.3.2 - Creating microposts
 1 - Refactor the Home page to use separate partials for the two branches of the if-else statement. 
->
+> `<% if logged_in? %>`  
+    `<%= render 'layouts/user_microposts' %>`  
+`<% else %>`  
+    `<%= render 'layouts/home' %>`  
+`<% end %>`  
 
 ## Section 13.3.3 - A proto-feed
 1 - Use the newly created micropost UI to create the first real micropost. What are the contents of the INSERT command in the server log?
->
+> `INSERT INTO "microposts" ("content", "user_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["content", "Olá"], ["user_id", 1], ["created_at", "2017-11-04 13:46:46.388226"], ["updated_at", "2017-11-04 13:46:46.388226"]]`
 
 2 - In the console, set user to the first user in the database. Confirm that the values of by Micropost.where("user_id = ?", user.id), user.microposts, and user.feed are all the same. Hint: It’s probably easiest to compare directly using ==. 
->
+> `>> Micropost.where("user_id = ?", user.id) == user.microposts`  
+  `Micropost Load (0.8ms)  SELECT "microposts".* FROM "microposts" WHERE (user_id = 1) ORDER BY "microposts"."created_at" DESC`  
+`=> true`  
+`>> Micropost.where("user_id = ?", user.id) == user.feed`  
+`=> true`  
+`>> user.microposts == user.feed`  
+  `Micropost Load (1.3ms)  SELECT "microposts".* FROM "microposts" WHERE (user_id = 1) ORDER BY "microposts"."created_at" DESC`  
+`=> true`  
 
 ## Section 13.3.4 - Destroying microposts
 1 - Create a new micropost and then delete it. What are the contents of the DELETE command in the server log?
