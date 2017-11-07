@@ -158,7 +158,7 @@
 
 ## Section 13.3.1 - Micropost access control
 1 - Why is it a bad idea to leave a copy of logged_in_user in the Users controller? 
->
+> The method is used on two controllers. From this, the best way to use it is to add it to the base controller.
 
 ## Section 13.3.2 - Creating microposts
 1 - Refactor the Home page to use separate partials for the two branches of the if-else statement. 
