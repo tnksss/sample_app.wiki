@@ -1,10 +1,10 @@
 # Chapter 14 - Following users
 ## Section 14.1.1 - A problem with the data model (and a solution)
 1 - For the user with id equal to 1 from Figure 14.7, what would the value of user.following.map(&:id) be? (Recall the map(&:method_name) pattern from Section 4.3.2; user.following.map(&:id) just returns the array of ids.)
->
+> [2,7,10,8]
 
 2 - By referring again to Figure 14.7, determine the ids of user.following for the user with id equal to 2. What would the value of user.following.map(&:id) be for this user? 
->
+> [1]
 
 ## Section 14.1.2 - User/relationship associations
 1 - Using the create method from Table 14.1 in the console, create an active relationship for the first user in the database where the followed id is the second user.
