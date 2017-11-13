@@ -8,10 +8,16 @@
 
 ## Section 14.1.2 - User/relationship associations
 1 - Using the create method from Table 14.1 in the console, create an active relationship for the first user in the database where the followed id is the second user.
->
+> `>> user.active_relationships.create(followed_id: 2)`  
+   `(0.1ms)  begin transaction`  
+  `User Load (0.1ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]`  
+  `User Load (0.1ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]`  
+  `SQL (0.3ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 1], ["followed_id", 2], ["created_at", "2017-11-12 22:00:05.367013"], ["updated_at", "2017-11-12 22:00:05.367013"]]`  
+   `(217.1ms)  commit transaction`  
+`=> #<Relationship id: 1, follower_id: 1, followed_id: 2, created_at: "2017-11-12 22:00:05", updated_at: "2017-11-12 22:00:05">`  
 
 2 - Confirm that the values for active_relationship.followed and active_relationship.follower are correct. 
->
+> The validates a
 
 ## Section 14.1.3 - Relationship validations
 1 - Verify by commenting out the validations in Listing 14.5 that the tests still pass. (This is a change as of Rails 5, and in previous versions of Rails the validations are required. We’ll plan to leave them in for completeness, but it’s worth bearing in mind that you may see these validations omitted in other people’s code.) 
