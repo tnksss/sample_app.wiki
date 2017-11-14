@@ -21,31 +21,95 @@
 
 ## Section 14.1.3 - Relationship validations
 1 - Verify by commenting out the validations in Listing 14.5 that the tests still pass. (This is a change as of Rails 5, and in previous versions of Rails the validations are required. We’ll plan to leave them in for completeness, but it’s worth bearing in mind that you may see these validations omitted in other people’s code.) 
->
+> `Finished in 3.558114s, 16.5818 runs/s, 84.5954 assertions/s.`  
+`59 runs, 301 assertions, 0 failures, 0 errors, 0 skips`
 
 ## Section 14.1.4 - Followed users
 1 - At the console, replicate the steps shown in Listing 14.9.
->
+> `>> user = User.find(40)`  
+`>> another_user = User.find(41)`  
+`>> user.following?(another_user)` 
+`=> false`  
+`>> user.follow(another_user)`  
+`>> user.following?(another_user)`  
+`=> true`  
+`>> user.unfollow(another_user)`  
+`>> user.following?(another_user)`  
+`=> false`  
+
 
 2 - What is the SQL for each of the commands in the previous exercise? 
->
+> `SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 40], ["LIMIT", 1]]`  
+`SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 41], ["LIMIT", 1]]`  
+`SELECT  1 AS one FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."followed_id" WHERE "relationships"."follower_id" = ? AND "users"."id" = ? LIMIT ?  [["follower_id", 40], ["id", 41], ["LIMIT", 1]]`  
+`SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 40], ["LIMIT", 1]]`  
+  `SQL (0.5ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 40], ["followed_id", 41]`  
+`SELECT  "users".* FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."followed_id" WHERE "relationships"."follower_id" = ? LIMIT ?  [["follower_id", 40], ["LIMIT", 11]]`  
+`SELECT  1 AS one FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."followed_id" WHERE "relationships"."follower_id" = ? AND "users"."id" = ? LIMIT ?  [["follower_id", 40], ["id", 41], ["LIMIT", 1]]`  
+`DELETE FROM "relationships" WHERE "relationships"."follower_id" = ? AND "relationships"."followed_id" = 41  [["follower_id", 40]]`  
+`SELECT  1 AS one FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."followed_id" WHERE "relationships"."follower_id" = ? AND "users"."id" = ? LIMIT ?  [["follower_id", 40], ["id", 41], ["LIMIT", 1]]`  
+
 
 ## Section 14.1.5 - Followers
 1 - At the console, create several followers for the first user in the database (which you should call user). What is the value of user.followers.map(&:id)?
->
+> `>> user = User.first`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+`=> #<User id: 1, name: "Example User", email: "example@railstutorial.org", created_at: "2017-11-03 21:26:39", updated_at: "2017-11-03 21:26:39", password_digest: "a0$kcZ/4luTEgCuG5TyYPCXUuFWR.F9gAbV6iTQDYqlmdY...", remember_digest: nil, admin: true, activation_digest: "a0$kh50ywgRQfBN/BZGmfjdE.QAHBBKVB/4ZTzBcdoOzAh...", activated: true, activated_at: "2017-11-03 21:26:39", reset_digest: nil, reset_sent_at: nil>`  
+`>> for i in 21..25 do`  
+`?> User.find(i).follow(user)`  
+`>> end`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 21], ["LIMIT", 1]]`  
+   `(0.3ms)  begin transaction`  
+  `User Load (0.1ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 21], ["LIMIT", 1]]`  
+  `SQL (0.8ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 21], ["followed_id", 1], ["created_at", "2017-11-14 00:34:17.432273"], ["updated_at", "2017-11-14 00:34:17.432273"]]`  
+   `(85.2ms)  commit transaction`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 22], ["LIMIT", 1]]`  
+   `(0.1ms)  begin transaction`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 22], ["LIMIT", 1]]`  
+  `SQL (0.4ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 22], ["followed_id", 1], ["created_at", "2017-11-14 00:34:17.534447"], ["updated_at", "2017-11-14 00:34:17.534447"]]`  
+   `(93.5ms)  commit transaction`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 23], ["LIMIT", 1]]`  
+   `(0.1ms)  begin transaction`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 23], ["LIMIT", 1]]`  
+  `SQL (0.3ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 23], ["followed_id", 1], ["created_at", "2017-11-14 00:34:17.645369"], ["updated_at", "2017-11-14 00:34:17.645369"]]`  
+   `(71.6ms)  commit transaction`  
+  `User Load (0.4ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 24], ["LIMIT", 1]]`  
+   `(0.1ms)  begin transaction`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 24], ["LIMIT", 1]]`  
+  `SQL (0.3ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 24], ["followed_id", 1], ["created_at", "2017-11-14 00:34:17.733877"], ["updated_at", "2017-11-14 00:34:17.733877"]]`  
+   `(93.8ms)  commit transaction`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 25], ["LIMIT", 1]]`  
+   `(0.1ms)  begin transaction`  
+  `User Load (0.1ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 25], ["LIMIT", 1]]`  
+  `SQL (0.3ms)  INSERT INTO "relationships" ("follower_id", "followed_id", "created_at", "updated_at") VALUES (?, ?, ?, ?)  [["follower_id", 25], ["followed_id", 1], ["created_at", "2017-11-14 00:34:17.838611"], ["updated_at", "2017-11-14 00:34:17.838611"]]`  
+   `(100.6ms)  commit transaction`  
+`=> 21..25`  
+`>> user.followers.map(&:id)`  
+  `User Load (0.4ms)  SELECT "users".* FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."follower_id" WHERE "relationships"."followed_id" = ?  [["followed_id", 1]]`  
+`=> [21, 22, 23, 24, 25]`  
+
 
 2 - Confirm that user.followers.count matches the number of followers you created in the previous exercise.
->
+> `user.followers.count`  
+   `(0.5ms)  SELECT COUNT(*) FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."follower_id" WHERE "relationships"."followed_id" = ?  [["followed_id", 1]]`  
+`=> 5`  
+
 
 3 - What is the SQL used by user.followers.count? How is this different from user.followers.to_a.count? Hint: Suppose that the user had a million followers. 
->
+> `SELECT COUNT(*) FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."follower_id" WHERE "relationships"."followed_id" = ?  [["followed_id", 1]]`
 
 ## Section 14.2.1 - Sample following data
 1 - Using the console, confirm that User.first.followers.count matches the value expected from Listing 14.14.
->
+> `User.first.followers.count`  
+  `User Load (0.2ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+   `(0.2ms)  SELECT COUNT(*) FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."follower_id" WHERE "relationships"."followed_id" = ?  [["followed_id", 1]]`  
+`=> 38` 
 
 2 - Confirm that User.first.following.count is correct as well. 
->
+> `User.first.following.count`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT ?  [["LIMIT", 1]]`  
+   `(0.3ms)  SELECT COUNT(*) FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."followed_id" WHERE "relationships"."follower_id" = ?  [["follower_id", 1]]`  
+`=> 49`  
 
 ## Section 14.2.2 - Stats and a follow form
 1 - Verify that /users/2 has a follow form and that /users/5 has an unfollow form. Is there a follow form on /users/1?
