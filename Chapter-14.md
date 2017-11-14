@@ -113,10 +113,12 @@
 
 ## Section 14.2.2 - Stats and a follow form
 1 - Verify that /users/2 has a follow form and that /users/5 has an unfollow form. Is there a follow form on /users/1?
->
+> ![](https://image.ibb.co/jcUBxb/Captura_de_tela_de_2017_11_13_23_10_25.png)
+![](https://image.ibb.co/ceH3Aw/Captura_de_tela_de_2017_11_13_23_10_46.png)
 
 2 - Confirm in the browser that the stats appear correctly on the Home page and on the profile page.
->
+> ![](https://image.ibb.co/b7yh3G/Captura_de_tela_de_2017_11_13_23_16_30.png)
+![](https://image.ibb.co/g8Dh3G/Captura_de_tela_de_2017_11_13_23_16_47.png)
 
 3 - Write tests for the stats on the Home page. Hint: Add to the test in Listing 13.28. Why don’t we also have to test the stats on the profile page? 
 >
