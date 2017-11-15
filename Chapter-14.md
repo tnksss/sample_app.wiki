@@ -172,21 +172,28 @@
 
 ## Section 14.2.5 - A working follow button with Ajax
 1 - Unfollow and refollow /users/2 through the web. Did it work?
-> 
+> Works fine, the button changes and the counter is incremented automatically.
 
 2 - According to the server log, which templates are rendered in each case? 
->
+> `Rendering relationships/create.js.erb`  
+`Rendered relationships/create.js.erb (4.5ms)`  
+
+> `Rendering relationships/destroy.js.erb`  
+  `Rendered users/_follow.html.erb (1.3ms)`  
+`Rendered relationships/destroy.js.erb (4.0ms)`  
 
 ## Section 14.2.6 - Following tests
 1 - By commenting and uncommenting each of the lines in the respond_to blocks (Listing 14.36), verify that the tests are testing the right things. Which test fails in each case?
->
+> ![](https://image.ibb.co/dHMPJR/Captura_de_tela_de_2017_11_15_10_36_08.png)
+![](https://image.ibb.co/kDFZJR/Captura_de_tela_de_2017_11_15_10_39_57.png)
 
 2 - What happens if you delete one of the occurrences of xhr: true in Listing 14.40? Explain why this is a problem, and why the procedure in the previous exercise would catch it. 
->
+> ![](https://image.ibb.co/kN4GXm/Captura_de_tela_de_2017_11_15_10_43_57.png)
+> Without xhr, the ajax request is not issued, and method js is not performed to perform the test.
 
 ## Section 14.3.1 - Motivation and strategy
 1 - Assuming the micropost’s ids are numbered sequentially, with larger numbers being more recent, what would user.feed.map(&:id) return for the feed shown in Figure 14.22? Hint: Recall the default scope from Section 13.1.4. 
->
+> 
 
 ## Section 14.3.2 - A first feed implementation
 1 - In Listing 14.44, remove the part of the query that finds the user’s own posts. Which test in Listing 14.42 breaks?
