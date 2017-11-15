@@ -193,21 +193,26 @@
 
 ## Section 14.3.1 - Motivation and strategy
 1 - Assuming the micropost’s ids are numbered sequentially, with larger numbers being more recent, what would user.feed.map(&:id) return for the feed shown in Figure 14.22? Hint: Recall the default scope from Section 13.1.4. 
-> 
+> [2, 10, 8, 1, 7, 2, 1]
 
 ## Section 14.3.2 - A first feed implementation
 1 - In Listing 14.44, remove the part of the query that finds the user’s own posts. Which test in Listing 14.42 breaks?
->
+> **Posts from self**
+> ![](https://image.ibb.co/mTDtCm/Captura_de_tela_de_2017_11_15_11_14_11.png)
 
 2 - In Listing 14.44, remove the part of the query that finds the followed users’ posts. Which test in Listing 14.42 breaks?
-> 
+> **Posts from followed user**
+> ![](https://image.ibb.co/mFoodR/Captura_de_tela_de_2017_11_15_11_16_01.png)
 
 3 - How could you change the query in Listing 14.44 to have the feed erroneously return microposts of unfollowed users, thereby breaking the third test in Listing 14.42? Hint: Returning all the microposts would do the trick. 
->
+> Micropost.all  
+**Posts from unfollowed user**
+
+![](https://image.ibb.co/dEPByR/Captura_de_tela_de_2017_11_15_11_20_05.png)
 
 ## Section 14.3.3 - Subselects
 1 - Write an integration test to verify that the first page of the feed appears on the Home page as required. A template appears in Listing 14.49.
->
+> assert_match CGI.escapeHTML(micropost.content), response.body
 
 2 - Note that Listing 14.49 escapes the expected HTML using CGI.escapeHTML (which is closely related to the CGI.escape method we used in Section 11.2.3 to escape URLs). Why is escaping the HTML necessary in this case? Hint: Try removing the escaping and carefully inspect the page source for the micropost content that doesn’t match. Using the search feature of your terminal shell (Cmd-F on Ctrl-F on most systems) to find the word “sorry” may prove particularly helpful. 
->
+> 
