@@ -125,17 +125,50 @@
 
 ## Section 14.2.3 - Following and followers pages
 1 - Verify in a browser that /users/1/followers and /users/1/following work. Do the image links in the sidebar work as well?
->
+> ![](https://image.ibb.co/nHvfQ6/Captura_de_tela_de_2017_11_15_00_14_15.png)
+![](https://image.ibb.co/dvoH56/Captura_de_tela_de_2017_11_15_00_14_27.png)
 
 2 - Comment out the application code needed to turn the assert_select tests in Listing 14.29 red to confirm they’re testing the right thing.
->
+> `Running via Spring preloader in process 25055`  
+`Run options: --seed 41844`  
+`# Running:`  
+`...................................E`  
+`Error:`  
+`FollowingTest#test_followers_page:`  
+`ActionView::Template::Error: undefined method `any?' for nil:NilClass`  
+    `app/views/users/show_follow.html.erb:12:in `_app_views_users_show_follow_html_erb__3073864537049525972_74052800'`  
+    `app/controllers/users_controller.rb:66:in `followers'`  
+    `test/integration/following_test.rb:20:in `block in <class:FollowingTest>'`  
+`bin/rails test test/integration/following_test.rb:19`  
+`E`  
+`Error:`  
+`FollowingTest#test_following_page:`  
+`ActionView::Template::Error: undefined method `any?' for nil:NilClass`  
+    `app/views/users/show_follow.html.erb:12:in `_app_views_users_show_follow_html_erb__3073864537049525972_74052800'`  
+    `app/controllers/users_controller.rb:59:in `following'`  
+    `test/integration/following_test.rb:11:in `block in <class:FollowingTest>'`  
+`bin/rails test test/integration/following_test.rb:10`  
+`...........................`  
+`Finished in 2.390128s, 26.7768 runs/s, 128.4450 assertions/s.`  
+`64 runs, 307 assertions, 0 failures, 2 errors, 0 skips`  
 
 ## Section 14.2.4 - A working follow button the standard way 
 1 - Follow and unfollow /users/2 through the web. Did it work?
->
+> ![](https://image.ibb.co/mnq5Q6/Captura_de_tela_de_2017_11_15_00_22_56.png)
+![](https://image.ibb.co/bHFddR/Captura_de_tela_de_2017_11_15_00_23_33.png)
+![](https://image.ibb.co/mnqYCm/Captura_de_tela_de_2017_11_15_00_24_02.png)
 
 2 - According to the server log, which templates are rendered in each case? 
->
+> `Started GET "/users/1/following" for 127.0.0.1 at 2017-11-15 00:23:58 -0200`  
+`Processing by UsersController#following as HTML`  
+  `Parameters: {"id"=>"1"}`  
+  `User Load (0.3ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]`  
+  `User Load (0.4ms)  SELECT  "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]`  
+  `Rendering users/show_follow.html.erb within layouts/application`  
+
+> `Rendered collection of users/_user.html.erb [30 times] (7.7ms)`  
+  `CACHE  (0.0ms)  SELECT COUNT(*) FROM "users" INNER JOIN "relationships" ON "users"."id" = "relationships"."followed_id" WHERE "relationships"."follower_id" = ?  [["follower_id", 1]]`  
+  `Rendered users/show_follow.html.erb within layouts/application (29.6ms)`  
 
 ## Section 14.2.5 - A working follow button with Ajax
 1 - Unfollow and refollow /users/2 through the web. Did it work?
